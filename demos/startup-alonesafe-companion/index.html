@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AloneSafe 個人安全資訊服務原型</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- repo-snapshot:start -->
+    <section class="repo-snapshot repo-snapshot--route" aria-label="專案辨識預覽：AloneSafe" style="--snap-bg: #eaf4ee; --snap-bg-2: #bfd9d0; --snap-ink: #182724; --snap-muted: #55615d; --snap-accent: #1f7658; --snap-accent-2: #a94443;">
+      <div class="snapshot-copy">
+        <p class="snapshot-kicker">Personal safety flow</p>
+        <div class="snapshot-name">AloneSafe</div>
+        <p class="snapshot-tagline">夜間返家、定位節點、倒數回報與緊急聯絡，一眼看出這是獨行安全陪伴系統。</p>
+        <div class="snapshot-chips" aria-label="核心辨識元素">
+        <span>路線節點</span>
+        <span>安全倒數</span>
+        <span>警示聯絡</span>
+        </div>
+      </div>
+      <div class="snapshot-scene" aria-hidden="true">
+        <div class="snapshot-device">
+          <div class="snapshot-device-head">
+            <span>Route monitor</span>
+            <strong>捷運站前往中</strong>
+          </div>
+          <div class="snapshot-visual snapshot-visual--route">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="snapshot-data-row">
+          <span><b>92</b>安全分</span>
+          <span><b>30</b>分鐘</span>
+          <span><b>3</b>聯絡人</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- repo-snapshot:end -->
+    <div class="demo-boundary" role="note">
+      <strong>Prototype</strong>
+      <span>靜態互動原型；畫面資料、評分、AI、金流、醫療、法律與安全流程皆為示範，不代表原團隊官方產品或實際服務。</span>
+    </div>
+    <main class="safe-app">
+      <section class="hero">
+        <div>
+          <p>AloneSafe / U-start 114</p>
+          <h1>讓獨自行動的人，可以把行程、定位、警示與緊急聯絡串成一個安全流程。</h1>
+        </div>
+        <div class="status">
+          <span>安全狀態</span>
+          <strong id="safeState">正常</strong>
+          <em id="safetyScore">92 分</em>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="panel trip">
+          <div class="panel-head">
+            <div>
+              <p>Trip monitor</p>
+              <h2 id="tripTitle">晚上單人返家</h2>
+            </div>
+            <span id="timer">30:00</span>
+          </div>
+          <div id="routeBoard" class="route-line"></div>
+          <form id="tripForm" class="stack">
+            <label>
+              行程名稱
+              <input name="title" required value="晚上單人返家">
+            </label>
+            <label>
+              安全倒數分鐘
+              <input name="minutes" type="range" min="10" max="90" value="30">
+            </label>
+            <button type="submit">更新行程</button>
+          </form>
+
+          <div class="module-grid">
+            <section>
+              <p class="mini-label">Risk switches</p>
+              <div id="riskList" class="risk-list"></div>
+            </section>
+            <section>
+              <p class="mini-label">Response rules</p>
+              <div id="ruleList" class="rule-list"></div>
+            </section>
+          </div>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p>Emergency contacts</p>
+                <h2>緊急聯絡人</h2>
+              </div>
+            </div>
+            <div id="contactList" class="contact-list"></div>
+          </section>
+
+          <section class="panel actions">
+            <button id="checkIn" type="button">我很安全</button>
+            <button id="delay" class="secondary" type="button">延長 10 分鐘</button>
+            <button id="arrive" class="secondary" type="button">抵達下一節點</button>
+            <button id="alert" class="danger" type="button">發出警示</button>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p>Alert log</p>
+                <h2>警示紀錄</h2>
+              </div>
+            </div>
+            <div id="logList" class="log-list"></div>
+          </section>
+
+          <details class="panel source">
+            <summary>比賽來源</summary>
+            <div class="source-body">
+              <strong>U-start 創新創業計畫 / 114 年度第二階段績優團隊</strong>
+              <p>作品：AloneSafe。學校：國立臺灣科技大學。公司：霓創科技有限公司。</p>
+              <a href="https://ustart.yda.gov.tw/p/405-1000-2178,c147.php?Lang=zh-tw" target="_blank" rel="noreferrer">官方得獎名單</a>
+            </div>
+          </details>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pawmunity Care Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- repo-snapshot:start -->
+    <section class="repo-snapshot repo-snapshot--care" aria-label="專案辨識預覽：Pawmunity" style="--snap-bg: #f1f6f2; --snap-bg-2: #dcebe0; --snap-ink: #1f2d25; --snap-muted: #637268; --snap-accent: #2f9c6b; --snap-accent-2: #ee8a62;">
+      <div class="snapshot-copy">
+        <p class="snapshot-kicker">Pet co-care network</p>
+        <div class="snapshot-name">Pawmunity</div>
+        <p class="snapshot-tagline">寵物共養、照護任務與鄰里協作，截圖就要看見毛孩照護排程，而非專案附註。</p>
+        <div class="snapshot-chips" aria-label="核心辨識元素">
+        <span>共養任務</span>
+        <span>照護紀錄</span>
+        <span>鄰里支援</span>
+        </div>
+      </div>
+      <div class="snapshot-scene" aria-hidden="true">
+        <div class="snapshot-device">
+          <div class="snapshot-device-head">
+            <span>Care circle</span>
+            <strong>柴犬晚餐與散步</strong>
+          </div>
+          <div class="snapshot-visual snapshot-visual--care">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="snapshot-data-row">
+          <span><b>4</b>任務</span>
+          <span><b>2</b>照護人</span>
+          <span><b>98</b>狀態</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- repo-snapshot:end -->
+    <div class="demo-boundary" role="note">
+      <strong>Prototype</strong>
+      <span>靜態互動原型；畫面資料、評分、AI、金流、醫療、法律與安全流程皆為示範，不代表原團隊官方產品或實際服務。</span>
+    </div>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">114 實戰模擬平臺 · 第二梯次成功案例 · 長庚大學</p>
+          <h1>Pawmunity 寵物共養照護平台</h1>
+        </div>
+        <a class="source-pill" href="https://ssp.moe.gov.tw/cases/1518" target="_blank" rel="noreferrer">
+          <span>比賽來源</span>
+          <strong>大專校院創新創業實戰模擬學習平臺</strong>
+        </a>
+      </header>
+
+      <section class="metrics" aria-label="平台摘要">
+        <article class="metric">
+          <span>待媒合需求</span>
+          <strong id="metric-requests">12</strong>
+          <small>今晚 3 件高急迫</small>
+        </article>
+        <article class="metric coral">
+          <span>平均 PawScore</span>
+          <strong id="metric-score">91</strong>
+          <small>可信任共養者 48 位</small>
+        </article>
+        <article class="metric">
+          <span>Hub 安心中心</span>
+          <strong id="metric-hubs">6</strong>
+          <small>2 個可立即交接</small>
+        </article>
+        <article class="metric dark">
+          <span>今日回報</span>
+          <strong id="metric-updates">36</strong>
+          <small>照片、餵食、散步與用藥</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel request-panel" aria-label="照護需求">
+          <div class="panel-head">
+            <p>照護需求</p>
+            <button id="new-request" class="ghost-button" type="button">新增</button>
+          </div>
+          <div class="request-list" id="request-list"></div>
+        </aside>
+
+        <section class="panel match-panel" aria-label="共養媒合">
+          <div class="panel-head">
+            <p>共養者媒合</p>
+            <div class="segmented" aria-label="媒合模式">
+              <button class="segment active" data-mode="trust" type="button">信任</button>
+              <button class="segment" data-mode="nearby" type="button">距離</button>
+              <button class="segment" data-mode="urgent" type="button">急件</button>
+            </div>
+          </div>
+
+          <div class="selected-card" id="selected-card"></div>
+
+          <div class="match-grid" id="match-grid"></div>
+        </section>
+
+        <aside class="panel trust-panel" aria-label="信任與風險">
+          <div class="panel-head">
+            <p>PawScore</p>
+            <span class="live-dot">即時更新</span>
+          </div>
+          <div class="score-card" id="score-card"></div>
+          <div class="risk-list" id="risk-list"></div>
+          <details class="source-box">
+            <summary>獎項來源</summary>
+            <p>教育部大專校院創新創業實戰模擬學習平臺，114 年第二梯次成功案例，Pawmunity寵物共養社群系統。</p>
+          </details>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel hub-panel">
+          <div class="panel-head">
+            <p>Hub 安心中心</p>
+            <button id="dispatch-button" class="ghost-button" type="button">安排交接</button>
+          </div>
+          <div class="hub-map" id="hub-map"></div>
+        </article>
+
+        <article class="panel diary-panel">
+          <div class="panel-head">
+            <p>照護日誌</p>
+            <button id="diary-button" class="ghost-button" type="button">新增回報</button>
+          </div>
+          <div class="diary-feed" id="diary-feed"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

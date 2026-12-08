@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>孩子的 AI 社交情境助教</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- repo-snapshot:start -->
+    <section class="repo-snapshot repo-snapshot--chat" aria-label="專案辨識預覽：AI 社交助教" style="--snap-bg: #f2f7f5; --snap-bg-2: #dcebe8; --snap-ink: #21312c; --snap-muted: #66746f; --snap-accent: #ef8f72; --snap-accent-2: #3fa7a2;">
+      <div class="snapshot-copy">
+        <p class="snapshot-kicker">Social coaching cards</p>
+        <div class="snapshot-name">AI 社交助教</div>
+        <p class="snapshot-tagline">孩子練習打招呼、等待與同理回應，第一屏直接呈現情境卡和回饋節奏。</p>
+        <div class="snapshot-chips" aria-label="核心辨識元素">
+        <span>情境卡</span>
+        <span>回應練習</span>
+        <span>家長回饋</span>
+        </div>
+      </div>
+      <div class="snapshot-scene" aria-hidden="true">
+        <div class="snapshot-device">
+          <div class="snapshot-device-head">
+            <span>Practice card</span>
+            <strong>午餐一起坐嗎？</strong>
+          </div>
+          <div class="snapshot-visual snapshot-visual--chat">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="snapshot-data-row">
+          <span><b>5</b>情境</span>
+          <span><b>3</b>提示</span>
+          <span><b>82</b>信心</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- repo-snapshot:end -->
+    <div class="demo-boundary" role="note">
+      <strong>Prototype</strong>
+      <span>靜態互動原型；畫面資料、評分、AI、金流、醫療、法律與安全流程皆為示範，不代表原團隊官方產品或實際服務。</span>
+    </div>
+    <main class="workbench">
+      <header class="masthead" aria-label="平台首頁">
+        <div class="masthead__copy">
+          <p class="eyebrow">孩子社交情境 AI 練習與家校協作平台</p>
+          <h1>孩子的 AI 社交情境助教</h1>
+          <p class="lead">
+            讓孩子先在安全的練習空間排練說法，再把觀察紀錄、班級策略與家庭支持整理成同一份可討論的協作摘要。
+          </p>
+        </div>
+        <details class="source-strip" aria-label="比賽與來源資訊">
+          <summary>比賽與來源資訊</summary>
+          <div class="source-strip__body">
+            <p>比賽來源：創業歸故里驗證輔導計畫</p>
+            <p>年度：114 年（2025）</p>
+            <p>屆次/階段：創新加值組成果評選分級獎勵名單</p>
+            <p>團隊/公司：宇宙製造股份有限公司</p>
+            <p>得獎/分類：特選級</p>
+            <p>作品名稱：孩子的AI人工智慧助教-校園及家庭整體社交環境支持幫助</p>
+            <a href="https://sccontest.tca.org.tw/content/display#sectionA" target="_blank" rel="noreferrer">官方來源：https://sccontest.tca.org.tw/content/display#sectionA</a>
+          </div>
+        </details>
+      </header>
+
+      <section class="status-rail" aria-label="今日協作摘要">
+        <article>
+          <span>本週練習</span>
+          <strong id="metric-practice">8</strong>
+          <small>次情境排練</small>
+        </article>
+        <article>
+          <span>可用支持策略</span>
+          <strong id="metric-strategies">12</strong>
+          <small>班級與家庭</small>
+        </article>
+        <article>
+          <span>求助表達</span>
+          <strong id="metric-help">74%</strong>
+          <small>較上週提升</small>
+        </article>
+        <article>
+          <span>家校同步</span>
+          <strong id="metric-sync">3</strong>
+          <small>則待確認紀錄</small>
+        </article>
+      </section>
+
+      <section class="studio-grid" aria-label="社交情境練習工作台">
+        <aside class="tool-panel scenario-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Step 1</p>
+              <h2>社交情境卡</h2>
+            </div>
+            <button class="icon-button" id="shuffle-scenario" type="button" aria-label="換一張情境卡" title="換一張情境卡">↻</button>
+          </div>
+          <div class="profile-switcher" aria-label="孩子練習模式">
+            <button class="profile-button active" data-profile="quiet" type="button">慢熱型</button>
+            <button class="profile-button" data-profile="direct" type="button">直接型</button>
+            <button class="profile-button" data-profile="sensitive" type="button">敏感型</button>
+          </div>
+          <div class="scenario-list" id="scenario-list"></div>
+        </aside>
+
+        <section class="tool-panel practice-panel" aria-label="對話練習">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Step 2</p>
+              <h2>對話練習</h2>
+            </div>
+            <span class="soft-tag" id="scenario-domain">校園</span>
+          </div>
+
+          <article class="practice-card" id="practice-card">
+            <p class="practice-context" id="practice-context"></p>
+            <div class="dialogue-lane">
+              <div class="dialogue-bubble peer">
+                <span>同學或家人說</span>
+                <p id="peer-line"></p>
+              </div>
+              <div class="dialogue-bubble child">
+                <span>孩子可以練習</span>
+                <p id="coach-line"></p>
+              </div>
+            </div>
+          </article>
+
+          <div class="response-bank" aria-label="可選回應" id="response-bank"></div>
+
+          <label class="input-block" for="child-response">
+            <span>孩子自己的說法</span>
+            <textarea id="child-response" rows="4" placeholder="可以先照自己的方式說，再請 AI 幫忙整理成更清楚、溫和、能被理解的版本。"></textarea>
+          </label>
+
+          <div class="practice-actions">
+            <button class="primary-action" id="coach-response" type="button">產生 AI 練習建議</button>
+            <button class="secondary-action" id="save-practice" type="button">加入進步軌跡</button>
+          </div>
+
+          <section class="ai-note" aria-live="polite" aria-label="AI 建議" id="ai-note"></section>
+        </section>
+
+        <aside class="tool-panel emotion-panel" aria-label="情緒辨識">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Step 3</p>
+              <h2>情緒線索</h2>
+            </div>
+            <span class="soft-tag">非診斷</span>
+          </div>
+          <div class="cue-grid" id="cue-grid"></div>
+          <label class="range-block" for="emotion-level">
+            <span>強度</span>
+            <input id="emotion-level" type="range" min="1" max="5" value="3" />
+            <strong id="emotion-level-label">中等</strong>
+          </label>
+          <div class="emotion-readout" id="emotion-readout"></div>
+        </aside>
+      </section>
+
+      <section class="collaboration-grid" aria-label="家校協作">
+        <section class="tool-panel observation-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">家長 / 老師</p>
+              <h2>觀察紀錄</h2>
+            </div>
+            <button class="secondary-action compact" id="add-observation" type="button">新增紀錄</button>
+          </div>
+          <form class="observation-form" id="observation-form">
+            <label>
+              <span>觀察者</span>
+              <select id="observer-role">
+                <option value="老師">老師</option>
+                <option value="家長">家長</option>
+                <option value="輔導室">輔導室</option>
+              </select>
+            </label>
+            <label>
+              <span>發生場域</span>
+              <select id="observation-place">
+                <option value="下課走廊">下課走廊</option>
+                <option value="分組活動">分組活動</option>
+                <option value="餐桌時間">餐桌時間</option>
+                <option value="線上聊天">線上聊天</option>
+              </select>
+            </label>
+            <label class="wide">
+              <span>已看見的能力</span>
+              <input id="observed-strength" type="text" value="願意停下來聽完對方說明" />
+            </label>
+            <label class="wide">
+              <span>下一步支持</span>
+              <textarea id="support-next" rows="3">先給孩子一張可視化提醒卡，協助他把「我需要一下」說出口。</textarea>
+            </label>
+          </form>
+          <div class="record-list" id="record-list"></div>
+        </section>
+
+        <section class="tool-panel strategy-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">支援計畫</p>
+              <h2>班級支持策略</h2>
+            </div>
+            <div class="strategy-tabs" aria-label="策略類型">
+              <button class="strategy-tab active" data-strategy="classroom" type="button">班級</button>
+              <button class="strategy-tab" data-strategy="family" type="button">家庭</button>
+              <button class="strategy-tab" data-strategy="peer" type="button">同儕</button>
+            </div>
+          </div>
+          <div class="strategy-board" id="strategy-board"></div>
+        </section>
+
+        <section class="tool-panel summary-panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">AI 協作</p>
+              <h2>建議摘要</h2>
+            </div>
+            <button class="primary-action compact" id="refresh-summary" type="button">更新摘要</button>
+          </div>
+          <div class="summary-output" id="summary-output"></div>
+          <details class="disclaimer-box">
+            <summary>免責聲明</summary>
+            <p>這是依公開得獎資訊與概念自行製作的興趣原型，不是原團隊官方 demo 或產品。本工具只做教育與輔導流程示範，不提供醫療診斷、治療或緊急處置承諾。</p>
+          </details>
+        </section>
+      </section>
+
+      <section class="trajectory-section" aria-label="進步軌跡">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Progress</p>
+            <h2>進步軌跡</h2>
+          </div>
+          <p>用具體行為追蹤孩子在表達、等待、修復對話和求助上的變化。</p>
+        </div>
+        <div class="trajectory-grid" id="trajectory-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

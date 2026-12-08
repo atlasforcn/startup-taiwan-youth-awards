@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI 農田鳥獸蟲害事件辨識、安全互鎖與人工驅離決策概念原型。">
+    <title>FIELDGUARD｜農田生物事件安全控制台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a href="#overview" class="brand" aria-label="FIELDGUARD 總覽">
+        <span class="brand-icon" aria-hidden="true">FG</span>
+        <span><strong>FIELDGUARD</strong><small>AGRI SAFETY OPS</small></span>
+      </a>
+      <nav aria-label="主要功能">
+        <button class="nav-button active" type="button" data-scroll="#overview">事件</button>
+        <button class="nav-button" type="button" data-scroll="#fieldMap">場域</button>
+        <button class="nav-button" type="button" data-scroll="#safety">安全</button>
+        <button class="nav-button" type="button" data-scroll="#validation">驗證</button>
+      </nav>
+      <div class="system-status"><span></span>彰化示範田 · 8 節點在線</div>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow">114 創業歸故里 · 彰化縣 · 導入級</p>
+          <h1>先辨識，<em>再確認安全，</em>最後才決定是否驅離。</h1>
+          <p class="hero-lede">
+            把田間影像事件、物種信心、安全禁區與人工決策放在同一條稽核流程，
+            避免把「模型看到什麼」直接等同「設備可以做什麼」。
+          </p>
+          <div class="hero-actions">
+            <button id="scanField" class="primary-button" type="button">掃描最新田區 <b>↗</b></button>
+            <a href="#safety">檢查安全互鎖 <span>↓</span></a>
+          </div>
+          <div class="hero-rule">
+            <span>DEFAULT STATE</span>
+            <strong>雷射輸出保持鎖定</strong>
+            <p>無人員確認、禁區確認與硬體互鎖，不會建立驅離任務。</p>
+          </div>
+        </div>
+
+        <div class="vision-console">
+          <div class="console-header"><span>CAM-03 / NORTH PADDY</span><b id="consoleTime">05:42:18</b></div>
+          <div class="camera-view">
+            <div class="field-grid" aria-hidden="true"></div>
+            <div id="targetBox" class="target-box"><span>鳥類群聚</span><b id="targetConfidence">92%</b></div>
+            <span class="camera-label">NIGHT / IR ASSIST</span>
+            <span class="safe-horizon">禁止越線</span>
+          </div>
+          <div class="console-data">
+            <article><span>近 15 分鐘事件</span><strong id="eventCount">07</strong></article>
+            <article><span>需人工確認</span><strong id="reviewCount">03</strong></article>
+            <article><span>安全互鎖</span><strong class="safe">LOCKED</strong></article>
+          </div>
+        </div>
+      </section>
+
+      <aside class="safety-boundary" role="note">
+        <strong>SAFETY PROTOTYPE</strong>
+        <span>
+          本頁是靜態概念原型，不連接相機、雷射、機械轉台或任何驅離設備。雷射可能造成眼睛與皮膚危害；
+          真實產品必須依設備等級、場域法規與專業雷射安全評估設計，且不得靠本介面取代實體互鎖。
+        </span>
+      </aside>
+
+      <section class="metric-strip" aria-label="場域營運摘要">
+        <article><span>今日辨識事件</span><strong>128</strong><small>其中 31 筆為人工抽查</small></article>
+        <article><span>模型待複核</span><strong id="pendingMetric">03</strong><small>信心低或安全情境複雜</small></article>
+        <article><span>誤報抽查率</span><strong>24%</strong><small>不只抽查低信心事件</small></article>
+        <article><span>設備動作</span><strong>0</strong><small>此原型永遠不連接實體輸出</small></article>
+      </section>
+
+      <section class="operations">
+        <aside class="event-panel">
+          <div class="panel-title"><span>事件佇列</span><strong id="queueCount">5 待確認</strong></div>
+          <div class="filters">
+            <button type="button" class="filter active" data-filter="all">全部</button>
+            <button type="button" class="filter" data-filter="bird">鳥類</button>
+            <button type="button" class="filter" data-filter="mammal">獸類</button>
+            <button type="button" class="filter" data-filter="insect">蟲害</button>
+          </div>
+          <div id="eventList" class="event-list"></div>
+        </aside>
+
+        <section class="map-panel" id="fieldMap">
+          <div class="panel-title"><span>田區安全圖層</span><strong id="mapLayerLabel">事件熱區</strong></div>
+          <div class="map-toolbar">
+            <button class="layer active" type="button" data-layer="events">事件</button>
+            <button class="layer" type="button" data-layer="people">人員</button>
+            <button class="layer" type="button" data-layer="exclusion">禁射區</button>
+          </div>
+          <div class="field-map">
+            <div class="plot plot-a">A1 水稻</div>
+            <div class="plot plot-b">A2 水稻</div>
+            <div class="plot plot-c">B1 果園</div>
+            <div class="plot plot-d">B2 設施</div>
+            <div class="road">農路 / 永久禁射區</div>
+            <div class="home-zone">工寮 / 人員區</div>
+            <div id="mapEvents"></div>
+            <div class="horizon-line">機械限位：不得高於安全水平線</div>
+          </div>
+          <div class="map-legend">
+            <span><i class="bird"></i>鳥類</span>
+            <span><i class="mammal"></i>獸類</span>
+            <span><i class="insect"></i>蟲害</span>
+            <span><i class="blocked"></i>禁射區</span>
+          </div>
+        </section>
+
+        <aside class="review-panel" aria-live="polite">
+          <div class="panel-title"><span>事件複核</span><strong id="reviewId">EV-2406</strong></div>
+          <div id="eventReview"></div>
+        </aside>
+      </section>
+
+      <section class="safety-section" id="safety">
+        <div class="section-heading inverse">
+          <div><p class="eyebrow">SAFETY INTERLOCKS</p><h2>軟體畫面不能取代硬體安全。</h2></div>
+          <p>以下檢查只示範工作流。真實系統仍需設備分級、工程防護、受控區域、實體急停與合格人員管理。</p>
+        </div>
+
+        <div class="safety-layout">
+          <section class="interlock-panel">
+            <div class="dark-title"><span>互鎖檢查</span><strong id="interlockState">3 / 5 通過</strong></div>
+            <div id="interlockList" class="interlock-list"></div>
+            <button id="runInterlockCheck" class="check-button" type="button">重新檢查感測器狀態</button>
+          </section>
+
+          <section class="action-panel">
+            <div class="action-lock" id="actionLock">
+              <span aria-hidden="true">×</span>
+              <div><small>ACTUATION STATE</small><strong>輸出鎖定</strong><p>未通過全部檢查，不能建立驅離任務。</p></div>
+            </div>
+            <div class="method-grid">
+              <button type="button" class="method selected" data-method="observe"><span>01</span><strong>持續觀察</strong><small>不啟動設備</small></button>
+              <button type="button" class="method" data-method="audio"><span>02</span><strong>聲響驅離</strong><small>需場域規則允許</small></button>
+              <button type="button" class="method danger" data-method="laser"><span>03</span><strong>雷射任務</strong><small>需全部安全條件</small></button>
+            </div>
+            <label>
+              <span>操作員決策依據</span>
+              <textarea id="decisionNote" rows="3">先觀察事件是否持續，並確認田區無人員、道路禁區與機械限位狀態。</textarea>
+            </label>
+            <button id="createTask" class="create-task" type="button">建立「持續觀察」任務</button>
+            <p class="action-note">此按鈕只建立模擬工作單，不會送出任何硬體控制訊號。</p>
+          </section>
+
+          <aside class="audit-panel">
+            <div class="dark-title"><span>安全稽核</span><strong>不可刪除</strong></div>
+            <ol id="auditLog"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="validation-section" id="validation">
+        <div class="section-heading">
+          <div><p class="eyebrow">FIELD VALIDATION</p><h2>評估減少損害，也評估誤報與安全停機。</h2></div>
+          <p>不以單一辨識準確率代表產品價值；必須同時檢查場域效果、非目標物種、人工負擔與安全事件。</p>
+        </div>
+
+        <div class="validation-grid">
+          <article class="validation-card featured"><span>作物損害事件</span><strong>−31%</strong><p>模擬導入前後田區事件比較，尚非真實驗證成果。</p><div class="trend" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="validation-card"><span>物種誤報率</span><strong>8.4%</strong><p>需按時段、氣候、距離與物種分層檢查。</p></article>
+          <article class="validation-card"><span>安全阻擋事件</span><strong>17</strong><p>人員、道路或硬體狀態不符合時應優先停止。</p></article>
+          <article class="validation-card"><span>人工複核負擔</span><strong>23 min</strong><p>每日每田區的模擬複核中位時間。</p></article>
+        </div>
+
+        <div class="market-panel">
+          <div><p class="eyebrow">MARKET & BUSINESS</p><h3>先從高價值、高損害且能建立安全邊界的場域切入。</h3><p>以下為概念原型假設，不代表原團隊實際價格、客戶或驗證成果。</p></div>
+          <dl>
+            <div><dt>主要使用者</dt><dd>農場管理者、田間人員、設備維運與農業顧問</dd></div>
+            <div><dt>付費者</dt><dd>規模農場、農企業、合作社與場域驗證單位</dd></div>
+            <div><dt>現有替代</dt><dd>人工巡田、網具、聲響設備、固定驅鳥器與農損後處理</dd></div>
+            <div><dt>收入方向</dt><dd>設備導入、監控平台、維運合約與田區訂閱</dd></div>
+            <div><dt>下一步驗證</dt><dd>同田區交叉比較農損、誤報、非目標影響、人工工時與安全停機</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div><strong>FIELDGUARD / CONCEPT PROTOTYPE</strong><span>依正式競賽公開名稱建立的獨立概念原型。</span></div>
+      <details>
+        <summary>來源與安全限制</summary>
+        <p>競賽來源為 114 年創業歸故里驗證輔導計畫，斗笠智農科技股份有限公司「以AI影像辨識搭配雷射驅逐鳥獸蟲害」。本頁不代表原團隊正式產品。</p>
+        <div>
+          <a href="https://sccontest.tca.org.tw/content/news_cont?id=302" target="_blank" rel="noreferrer">官方得獎名單</a>
+          <a href="https://www.fda.gov/radiation-emitting-products/home-business-and-entertainment-products/laser-products-and-instruments" target="_blank" rel="noreferrer">FDA 雷射危害分級</a>
+          <a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-6" target="_blank" rel="noreferrer">OSHA 雷射受控區域</a>
+        </div>
+      </details>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

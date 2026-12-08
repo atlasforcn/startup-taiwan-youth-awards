@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-08",
+  "strategy": "Import default-branch snapshots; preserve full history and unmerged branches in archived source repositories.",
+  "repositories": [
+    {
+      "repo": "startup-ai-pest-deterrence",
+      "sourceRepository": "https://github.com/atlasforcn/startup-ai-pest-deterrence",
+      "sourceCommit": "af01c61eeeeb9ec0fc85f0a9153947e2e10e13ac",
+      "path": "demos/startup-ai-pest-deterrence",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "af01c61eeeeb9ec0fc85f0a9153947e2e10e13ac"
+        }
+      ]
+    },
+    {
+      "repo": "startup-air-nursing-wound-care",
+      "sourceRepository": "https://github.com/atlasforcn/startup-air-nursing-wound-care",
+      "sourceCommit": "ae7ef8214fcca2313809fcd86e70db68439d5961",
+      "path": "demos/startup-air-nursing-wound-care",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "ae7ef8214fcca2313809fcd86e70db68439d5961"
+        }
+      ]
+    },
+    {
+      "repo": "startup-alonesafe-companion",
+      "sourceRepository": "https://github.com/atlasforcn/startup-alonesafe-companion",
+      "sourceCommit": "d590f452f553c7ae455bfc7cf7737af0897e65ac",
+      "path": "demos/startup-alonesafe-companion",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "d590f452f553c7ae455bfc7cf7737af0897e65ac"
+        }
+      ]
+    },
+    {
+      "repo": "startup-anivance-ai-biochip",
+      "sourceRepository": "https://github.com/atlasforcn/startup-anivance-ai-biochip",
+      "sourceCommit": "5978075ebc04d6f116e367dbee1bbe03c4cf4192",
+      "path": "demos/startup-anivance-ai-biochip",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "5978075ebc04d6f116e367dbee1bbe03c4cf4192"
+        }
+      ]
+    },
+    {
+      "repo": "startup-auramap-navigation",
+      "sourceRepository": "https://github.com/atlasforcn/startup-auramap-navigation",
+      "sourceCommit": "ff455a821c88a1d62d1fee545db6ae2d542cd96d",
+      "path": "demos/startup-auramap-navigation",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "ff455a821c88a1d62d1fee545db6ae2d542cd96d"
+        }
+      ]
+    },
+    {
+      "repo": "startup-basepara-baseball",
+      "sourceRepository": "https://github.com/atlasforcn/startup-basepara-baseball",
+      "sourceCommit": "66e1b4e285ebb494af5f4141a2a8edb91c4d3a28",
+      "path": "demos/startup-basepara-baseball",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "66e1b4e285ebb494af5f4141a2a8edb91c4d3a28"
+        }
+      ]
+    },
+    {
+      "repo": "startup-bassa-food-procurement",
+      "sourceRepository": "https://github.com/atlasforcn/startup-bassa-food-procurement",
+      "sourceCommit": "66f58fa11d44c8efebcd9aba9b15c0b5b9f30a2b",
+      "path": "demos/startup-bassa-food-procurement",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "66f58fa11d44c8efebcd9aba9b15c0b5b9f30a2b"
+        }
+      ]
+    },
+    {
+      "repo": "startup-boringai-workflow",
+      "sourceRepository": "https://github.com/atlasforcn/startup-boringai-workflow",
+      "sourceCommit": "83b93f54d7583bdd8c2df71d0beee366decf3ee7",
+      "path": "demos/startup-boringai-workflow",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "83b93f54d7583bdd8c2df71d0beee366decf3ee7"
+        }
+      ]
+    },
+    {
+      "repo": "startup-captain-guide-platform",
+      "sourceRepository": "https://github.com/atlasforcn/startup-captain-guide-platform",
+      "sourceCommit": "413d4c5b668a255ee5d61f683ccab71acb8a2fa5",
+      "path": "demos/startup-captain-guide-platform",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "413d4c5b668a255ee5d61f683ccab71acb8a2fa5"
+        }
+      ]
+    },
+    {
+      "repo": "startup-carbon-footprint-action",
+      "sourceRepository": "https://github.com/atlasforcn/startup-carbon-footprint-action",
+      "sourceCommit": "91a5bc423476091ded69d9c453db3d120dcc2978",
+      "path": "demos/startup-carbon-footprint-action",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "91a5bc423476091ded69d9c453db3d120dcc2978"
+        }
+      ]
+    },
+    {
+      "repo": "startup-child-ai-social-coach",
+      "sourceRepository": "https://github.com/atlasforcn/startup-child-ai-social-coach",
+      "sourceCommit": "b483ae6066342b9d4da14bfc211e0a69247a7c28",
+      "path": "demos/startup-child-ai-social-coach",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "b483ae6066342b9d4da14bfc211e0a69247a7c28"
+        }
+      ]
+    },
+    {
+      "repo": "startup-circular-clothing-workshop",
+      "sourceRepository": "https://github.com/atlasforcn/startup-circular-clothing-workshop",
+      "sourceCommit": "0851bc41f7e2217161f231865b0ff9ceb590ba50",
+      "path": "demos/startup-circular-clothing-workshop",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "0851bc41f7e2217161f231865b0ff9ceb590ba50"
+        }
+      ]
+    },
+    {
+      "repo": "startup-clearway-ambulance-alert",
+      "sourceRepository": "https://github.com/atlasforcn/startup-clearway-ambulance-alert",
+      "sourceCommit": "85de42b076ff7ce7dafe37e2f35e464febc66d8e",
+      "path": "demos/startup-clearway-ambulance-alert",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "85de42b076ff7ce7dafe37e2f35e464febc66d8e"
+        }
+      ]
+    },
+    {
+      "repo": "startup-cloud-hospital-training",
+      "sourceRepository": "https://github.com/atlasforcn/startup-cloud-hospital-training",
+      "sourceCommit": "a36e461b23ae64f1ccc64cddecb44b13028b3f3c",
+      "path": "demos/startup-cloud-hospital-training",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "a36e461b23ae64f1ccc64cddecb44b13028b3f3c"
+        }
+      ]
+    },
+    {
+      "repo": "startup-doctor-chat-medication",
+      "sourceRepository": "https://github.com/atlasforcn/startup-doctor-chat-medication",
+      "sourceCommit": "c990a1003cd3c32dd37512e73f6e802bb68f563d",
+      "path": "demos/startup-doctor-chat-medication",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "c990a1003cd3c32dd37512e73f6e802bb68f563d"
+        }
+      ]
+    },
+    {
+      "repo": "startup-eatzy-healthy-map",
+      "sourceRepository": "https://github.com/atlasforcn/startup-eatzy-healthy-map",
+      "sourceCommit": "cb2e85ca1a60908eb9633131721da754cca5946e",
+      "path": "demos/startup-eatzy-healthy-map",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "cb2e85ca1a60908eb9633131721da754cca5946e"
+        }
+      ]
+    },
+    {
+      "repo": "startup-emoto-support-platform",
+      "sourceRepository": "https://github.com/atlasforcn/startup-emoto-support-platform",
+      "sourceCommit": "cc60d183ec5e8870a06e5e1d47f0a6eb1abed03b",
+      "path": "demos/startup-emoto-support-platform",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "cc60d183ec5e8870a06e5e1d47f0a6eb1abed03b"
+        }
+      ]
+    },
+    {
+      "repo": "startup-green-camping-share",
+      "sourceRepository": "https://github.com/atlasforcn/startup-green-camping-share",
+      "sourceCommit": "8e9a1efbf0f2c365ea52544b0cd2c331c0f80702",
+      "path": "demos/startup-green-camping-share",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "8e9a1efbf0f2c365ea52544b0cd2c331c0f80702"
+        }
+      ]
+    },
+    {
+      "repo": "startup-hahago-sroi-sports",
+      "sourceRepository": "https://github.com/atlasforcn/startup-hahago-sroi-sports",
+      "sourceCommit": "1fb5426581e5cfd5a447e7bb938047012a8346de",
+      "path": "demos/startup-hahago-sroi-sports",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "1fb5426581e5cfd5a447e7bb938047012a8346de"
+        }
+      ]
+    },
+    {
+      "repo": "startup-idjalan-cultural-routes",
+      "sourceRepository": "https://github.com/atlasforcn/startup-idjalan-cultural-routes",
+      "sourceCommit": "5ac7bac09084117b2f892a9825e8495c6f7fb5a2",
+      "path": "demos/startup-idjalan-cultural-routes",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "5ac7bac09084117b2f892a9825e8495c6f7fb5a2"
+        }
+      ]
+    },
+    {
+      "repo": "startup-iheadiary-headache",
+      "sourceRepository": "https://github.com/atlasforcn/startup-iheadiary-headache",
+      "sourceCommit": "25182b658b118191a4bde832a95923a9c85dfd3d",
+      "path": "demos/startup-iheadiary-headache",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "25182b658b118191a4bde832a95923a9c85dfd3d"
+        }
+      ]
+    },
+    {
+      "repo": "startup-internship-match",
+      "sourceRepository": "https://github.com/atlasforcn/startup-internship-match",
+      "sourceCommit": "c35d3bd7328083930435ff789242ce297176417d",
+      "path": "demos/startup-internship-match",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "c35d3bd7328083930435ff789242ce297176417d"
+        }
+      ]
+    },
+    {
+      "repo": "startup-jumping-note-performer-crm",
+      "sourceRepository": "https://github.com/atlasforcn/startup-jumping-note-performer-crm",
+      "sourceCommit": "26439b6bb36d1da4e5d36aa1161d5da608b29e4d",
+      "path": "demos/startup-jumping-note-performer-crm",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "26439b6bb36d1da4e5d36aa1161d5da608b29e4d"
+        }
+      ]
+    },
+    {
+      "repo": "startup-lawfish-legaltech",
+      "sourceRepository": "https://github.com/atlasforcn/startup-lawfish-legaltech",
+      "sourceCommit": "9ee1a4d593c49263c03230e695736091c77cf9e4",
+      "path": "demos/startup-lawfish-legaltech",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "9ee1a4d593c49263c03230e695736091c77cf9e4"
+        }
+      ]
+    },
+    {
+      "repo": "startup-luggage-guardian",
+      "sourceRepository": "https://github.com/atlasforcn/startup-luggage-guardian",
+      "sourceCommit": "cf5ed7f9e76064fbc7d95204da0313c5c6d14acb",
+      "path": "demos/startup-luggage-guardian",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "cf5ed7f9e76064fbc7d95204da0313c5c6d14acb"
+        }
+      ]
+    },
+    {
+      "repo": "startup-medical-line-education",
+      "sourceRepository": "https://github.com/atlasforcn/startup-medical-line-education",
+      "sourceCommit": "e85248cf34ccd211db9f55175cdfbd52d7c08a6c",
+      "path": "demos/startup-medical-line-education",
+      "preservedBranches": [
+        {
+          "name": "codex/improve-learning-evaluation",
+          "sha": "d87c6853a6d85af4962a33c93b7f9dcaff30960c"
+        },
+        {
+          "name": "main",
+          "sha": "e85248cf34ccd211db9f55175cdfbd52d7c08a6c"
+        }
+      ]
+    },
+    {
+      "repo": "startup-moovo-micromobility",
+      "sourceRepository": "https://github.com/atlasforcn/startup-moovo-micromobility",
+      "sourceCommit": "82c1e105506163d2bd7cd0df68a5f94425939e0c",
+      "path": "demos/startup-moovo-micromobility",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "82c1e105506163d2bd7cd0df68a5f94425939e0c"
+        }
+      ]
+    },
+    {
+      "repo": "startup-nexai-farm-market",
+      "sourceRepository": "https://github.com/atlasforcn/startup-nexai-farm-market",
+      "sourceCommit": "924ca4a7714b6fd8738b6f1cd67049e14d4e6591",
+      "path": "demos/startup-nexai-farm-market",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "924ca4a7714b6fd8738b6f1cd67049e14d4e6591"
+        }
+      ]
+    },
+    {
+      "repo": "startup-notex-marketplace",
+      "sourceRepository": "https://github.com/atlasforcn/startup-notex-marketplace",
+      "sourceCommit": "fb2a3086b9446ae14ac472a0b13f45bcc0e7eebc",
+      "path": "demos/startup-notex-marketplace",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "fb2a3086b9446ae14ac472a0b13f45bcc0e7eebc"
+        }
+      ]
+    },
+    {
+      "repo": "startup-parent-medical-consult",
+      "sourceRepository": "https://github.com/atlasforcn/startup-parent-medical-consult",
+      "sourceCommit": "27108904db19aba98709d367ae68bbb0a3f7f01e",
+      "path": "demos/startup-parent-medical-consult",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "27108904db19aba98709d367ae68bbb0a3f7f01e"
+        }
+      ]
+    },
+    {
+      "repo": "startup-pawmunity-care",
+      "sourceRepository": "https://github.com/atlasforcn/startup-pawmunity-care",
+      "sourceCommit": "6db6ab8fc70cd19214347dd7dddbc6b2740888f3",
+      "path": "demos/startup-pawmunity-care",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "6db6ab8fc70cd19214347dd7dddbc6b2740888f3"
+        }
+      ]
+    },
+    {
+      "repo": "startup-phoenix-workplace",
+      "sourceRepository": "https://github.com/atlasforcn/startup-phoenix-workplace",
+      "sourceCommit": "4be9b9ca3136054211b509ffbd3912879f8fd057",
+      "path": "demos/startup-phoenix-workplace",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "4be9b9ca3136054211b509ffbd3912879f8fd057"
+        }
+      ]
+    },
+    {
+      "repo": "startup-rag-semiconductor-workbench",
+      "sourceRepository": "https://github.com/atlasforcn/startup-rag-semiconductor-workbench",
+      "sourceCommit": "08570a17284f6cd58f4e3f9f878b81af676479c0",
+      "path": "demos/startup-rag-semiconductor-workbench",
+      "preservedBranches": [
+        {
+          "name": "codex/strengthen-rag-evidence",
+          "sha": "eec6eef70dd87fcccdc54bd7e388467b8bd6d9af"
+        },
+        {
+          "name": "main",
+          "sha": "08570a17284f6cd58f4e3f9f878b81af676479c0"
+        }
+      ]
+    },
+    {
+      "repo": "startup-readii-emotion-learning",
+      "sourceRepository": "https://github.com/atlasforcn/startup-readii-emotion-learning",
+      "sourceCommit": "df77ba0c8322517e809d5ab149ef3a2a9d2802da",
+      "path": "demos/startup-readii-emotion-learning",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "df77ba0c8322517e809d5ab149ef3a2a9d2802da"
+        }
+      ]
+    },
+    {
+      "repo": "startup-school-lunch-sustainability",
+      "sourceRepository": "https://github.com/atlasforcn/startup-school-lunch-sustainability",
+      "sourceCommit": "f6e879c4c2bd84dc0cbd4809120421b23527c4c8",
+      "path": "demos/startup-school-lunch-sustainability",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "f6e879c4c2bd84dc0cbd4809120421b23527c4c8"
+        }
+      ]
+    },
+    {
+      "repo": "startup-sign-companion-translator",
+      "sourceRepository": "https://github.com/atlasforcn/startup-sign-companion-translator",
+      "sourceCommit": "7c6f50046a13eb064ee34f8d1b58eef3a16b064e",
+      "path": "demos/startup-sign-companion-translator",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "7c6f50046a13eb064ee34f8d1b58eef3a16b064e"
+        }
+      ]
+    },
+    {
+      "repo": "startup-smart-fortune-faith",
+      "sourceRepository": "https://github.com/atlasforcn/startup-smart-fortune-faith",
+      "sourceCommit": "31bb0a4a5b1b8893ad4b31de23b245e167f073f3",
+      "path": "demos/startup-smart-fortune-faith",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "31bb0a4a5b1b8893ad4b31de23b245e167f073f3"
+        }
+      ]
+    },
+    {
+      "repo": "startup-table-tennis-tactics",
+      "sourceRepository": "https://github.com/atlasforcn/startup-table-tennis-tactics",
+      "sourceCommit": "4e972b9e6931ba79a55d38d4ca2795c3b118d196",
+      "path": "demos/startup-table-tennis-tactics",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "4e972b9e6931ba79a55d38d4ca2795c3b118d196"
+        }
+      ]
+    },
+    {
+      "repo": "startup-youbuddy-singing-social",
+      "sourceRepository": "https://github.com/atlasforcn/startup-youbuddy-singing-social",
+      "sourceCommit": "fd32ca7f15e0f9ae38c0ac7291b3940ba8447667",
+      "path": "demos/startup-youbuddy-singing-social",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "fd32ca7f15e0f9ae38c0ac7291b3940ba8447667"
+        }
+      ]
+    },
+    {
+      "repo": "startup-youngfly-carpool",
+      "sourceRepository": "https://github.com/atlasforcn/startup-youngfly-carpool",
+      "sourceCommit": "d6aad1719a45af75c93910a40ae810defa34b7bb",
+      "path": "demos/startup-youngfly-carpool",
+      "preservedBranches": [
+        {
+          "name": "main",
+          "sha": "d6aad1719a45af75c93910a40ae810defa34b7bb"
+        }
+      ]
+    }
+  ]
+}

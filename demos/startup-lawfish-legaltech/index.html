@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LawFish 法律科技 SaaS 原型</title>
+    <link rel="stylesheet" href="styles.css?v=20260613-navscore">
+  </head>
+  <body class="nav-collapsed">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主要導覽">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LF</span>
+          <div class="brand-copy">
+            <strong>LawFish</strong>
+            <span>Legal risk SaaS</span>
+          </div>
+        </div>
+        <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-expanded="false" aria-label="展開側邊導覽" title="展開側邊導覽">
+          <span aria-hidden="true">›</span>
+        </button>
+
+        <nav class="nav-stack" aria-label="工作區">
+          <button class="nav-item active" type="button" title="風險總覽" data-target="#overview">
+            <span class="nav-icon" aria-hidden="true">總</span>
+            <span class="nav-label">風險總覽</span>
+          </button>
+          <button class="nav-item" type="button" title="合約分析" data-target="#analysis">
+            <span class="nav-icon" aria-hidden="true">約</span>
+            <span class="nav-label">合約分析</span>
+          </button>
+          <button class="nav-item" type="button" title="法遵任務" data-target="#tasks">
+            <span class="nav-icon" aria-hidden="true">任</span>
+            <span class="nav-label">法遵任務</span>
+          </button>
+          <button class="nav-item" type="button" title="客戶檔案" data-target="#clients">
+            <span class="nav-icon" aria-hidden="true">客</span>
+            <span class="nav-label">客戶檔案</span>
+          </button>
+        </nav>
+
+        <section class="source-box">
+          <p>比賽來源</p>
+          <strong>大專校院創新創業實戰模擬學習平臺</strong>
+          <span>114 年第一梯次成功案例，國立政治大學作品：Law 網之魚。官方案例聚焦商標、專利、法務資訊、契約解讀與訴願類案建議。</span>
+          <a href="https://ssp.moe.gov.tw/cases/1398" target="_blank" rel="noreferrer">官方案例頁</a>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Micro business legal ops</p>
+            <h1>微型企業法務風險工作台</h1>
+          </div>
+          <div class="top-actions">
+            <label>
+              服務模組
+              <select id="industrySelect">
+                <option value="all">全部案例</option>
+                <option value="trademark">商標風險</option>
+                <option value="patent">專利比對</option>
+                <option value="contract">契約解讀</option>
+                <option value="legal">法規諮詢</option>
+                <option value="appeal">訴願類案</option>
+              </select>
+            </label>
+            <button id="runAudit" type="button">重新分析</button>
+          </div>
+        </header>
+
+        <div class="demo-boundary" role="note">
+          <strong>Prototype</strong>
+          <span>此頁是靜態法律科技原型；案例、條款分數與建議文字皆為示範，不構成法律意見，也不代表原團隊官方產品。</span>
+        </div>
+
+        <section class="metrics" id="overview" aria-label="營運摘要">
+          <article>
+            <span>未處理高風險</span>
+            <strong id="metricHighRisk">0</strong>
+          </article>
+          <article>
+            <span>案例文件</span>
+            <strong id="metricDocs">0</strong>
+          </article>
+          <article>
+            <span>追蹤任務</span>
+            <strong id="metricDeadlines">0</strong>
+          </article>
+          <article>
+            <span>平均合規分</span>
+            <strong id="metricScore">0</strong>
+          </article>
+        </section>
+
+        <details class="source-highlights-wrap" aria-labelledby="source-highlights-title">
+          <summary>
+            <span class="eyebrow">官方案例重點</span>
+            <strong id="source-highlights-title">Law 網之魚功能對照</strong>
+          </summary>
+          <section id="sourceHighlights" class="source-highlights" aria-label="官方案例重點"></section>
+        </details>
+
+        <section class="work-grid">
+          <section class="panel client-panel" id="clients">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Client queue</p>
+                <h2>客戶案件</h2>
+              </div>
+              <input id="clientSearch" type="search" placeholder="搜尋客戶、文件、風險">
+            </div>
+            <div id="clientList" class="client-list"></div>
+          </section>
+
+          <section class="panel analysis-panel" id="analysis">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Document analysis</p>
+                <h2 id="selectedClientName">文件分析</h2>
+              </div>
+              <span id="riskBadge" class="risk-badge">低風險</span>
+            </div>
+
+            <div class="document-strip">
+              <div>
+                <span>目前文件</span>
+                <strong id="documentTitle">載入中</strong>
+              </div>
+              <div>
+                <span>建議處理順序</span>
+                <strong id="documentPriority">1</strong>
+              </div>
+              <div class="case-score-card">
+                <span>本案合規分</span>
+                <strong id="selectedClientScore">0</strong>
+                <small id="selectedScoreDelta">尚未處理風險</small>
+                <span class="score-meter" aria-hidden="true"><span id="selectedScoreMeter"></span></span>
+              </div>
+              <div>
+                <span>官方脈絡</span>
+                <strong id="documentContext">載入中</strong>
+              </div>
+            </div>
+
+            <div id="clauseList" class="clause-list"></div>
+            <div id="resolutionLog" class="resolution-log"></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel" id="tasks">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Compliance calendar</p>
+                  <h2>提醒任務</h2>
+                </div>
+              </div>
+              <div id="taskList" class="task-list"></div>
+              <form id="taskForm" class="task-form">
+                <input name="task" required placeholder="新增法遵提醒">
+                <button type="submit">加入</button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Risk timeline</p>
+                  <h2>風險變化</h2>
+                </div>
+              </div>
+              <div id="timeline" class="timeline"></div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script src="app.js?v=20260613-navscore"></script>
+  </body>
+</html>

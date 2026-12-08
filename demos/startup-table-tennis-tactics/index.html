@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="桌球比賽快速標記、落點分析、戰術洞察與教練任務概念原型。">
+  <title>RALLY NOTE｜桌球技戰術分析台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><span>RN</span><strong>RALLY NOTE<small>TABLE TENNIS TACTICS DESK</small></strong></a>
+    <nav><button data-scroll="#live" class="active">比賽標記</button><button data-scroll="#insight">戰術洞察</button><button data-scroll="#training">訓練任務</button></nav>
+    <div class="live-state"><i></i> SET 4 · LIVE</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">111 創業歸故里 · 亞軍 / 服務推廣獎</p>
+        <h1>少憑印象。<br><em>每一分，都變成下一球的策略。</em></h1>
+        <p>教練在場邊快速記錄發球、落點、前三板與得失分，系統整理模式，但不取代教練對對手、球員狀態與比賽情境的判讀。</p>
+        <a href="#live">開始記錄這一分 <span>↓</span></a>
+      </div>
+      <div class="scoreboard">
+        <div class="score-top"><span>GUKENG OPEN · U18 SF</span><strong>TABLE 03</strong></div>
+        <div class="players"><div><small>HOME</small><strong>林 子翔</strong><span>右手橫拍</span></div><b>2</b><i>:</i><b>1</b><div class="away"><small>AWAY</small><strong>陳 冠廷</strong><span>左手橫拍</span></div></div>
+        <div class="current-score"><span>第四局</span><strong id="homeScore">8</strong><i>—</i><strong id="awayScore">7</strong><small>我方發球</small></div>
+        <div class="match-pulse"><span>近 6 分</span><i class="won">W</i><i class="won">W</i><i>L</i><i class="won">W</i><i>L</i><i class="won">W</i></div>
+      </div>
+    </section>
+
+    <section class="principle"><span>比賽影片 + 人工標記 + 教練判讀</span><strong>不是自動宣判，也不是單一 AI 勝率。</strong><span>原型資料皆為模擬</span></section>
+
+    <section class="live section" id="live">
+      <div class="heading"><div><p class="kicker dark">POINT TAGGING</p><h2>三個動作，記完一分。</h2></div><p>場邊模式只保留最重要的標籤。詳細球路可在賽後依影片補記，避免教練為了輸入而錯過下一分。</p></div>
+      <div class="live-grid">
+        <article class="tag-panel card">
+          <div class="card-title"><span>目前回合</span><strong id="tagProgress">1 / 3</strong></div>
+          <div class="tag-step">
+            <small>01 · 發球</small><h3>我方發到哪裡？</h3>
+            <div class="choices" data-group="serve"><button class="selected">反手短球</button><button>正手短球</button><button>長球追身</button></div>
+          </div>
+          <div class="tag-step">
+            <small>02 · 第三板</small><h3>主要戰術？</h3>
+            <div class="choices" data-group="third"><button>反手擰拉</button><button class="selected">正手搶攻</button><button>控制短球</button></div>
+          </div>
+          <div class="tag-step">
+            <small>03 · 結果</small><h3>這一分怎麼結束？</h3>
+            <div class="choices result" data-group="result"><button data-result="win">我方得分</button><button data-result="loss">我方失分</button></div>
+          </div>
+          <button class="record" id="recordPoint" disabled>請選擇得失分結果</button>
+        </article>
+
+        <article class="court-card card">
+          <div class="card-title"><span>對手回球落點</span><strong>點擊桌面標記</strong></div>
+          <div class="court" id="court">
+            <button data-zone="左短">左短</button><button data-zone="中短">中短</button><button data-zone="右短">右短</button>
+            <button data-zone="左長">左長</button><button data-zone="追身">追身</button><button data-zone="右長">右長</button>
+            <span class="net"></span>
+          </div>
+          <div class="zone-status"><span>本分落點</span><strong id="zoneValue">尚未選擇</strong></div>
+        </article>
+
+        <aside class="sequence card">
+          <div class="card-title"><span>最近回合</span><strong id="pointCount">24 分</strong></div>
+          <div id="pointLog">
+            <div><b class="win">25</b><p><strong>反手短球 → 正手搶攻</strong><small>對手回追身 · 我方得分</small></p></div>
+            <div><b>24</b><p><strong>長球追身 → 反手擰拉</strong><small>對手回右長 · 我方失分</small></p></div>
+            <div><b class="win">23</b><p><strong>正手短球 → 控制短球</strong><small>對手回中短 · 我方得分</small></p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="insight" id="insight">
+      <div class="section">
+        <div class="heading light"><div><p class="kicker">MATCH PATTERN</p><h2>把「感覺有效」拆成可核對的模式。</h2></div><p>洞察只描述目前標記資料中的關聯，不保證因果。教練應回看影片並考慮比分、輪次與球員狀態。</p></div>
+        <div class="insight-grid">
+          <article class="heat-card">
+            <div class="card-title"><span>對手回球熱區</span><strong>我方發反手短球後</strong></div>
+            <div class="heat-court">
+              <span style="--heat:.35">12%</span><span style="--heat:.18">7%</span><span style="--heat:.5">18%</span>
+              <span style="--heat:.65">23%</span><span class="hot" style="--heat:1">31%</span><span style="--heat:.28">9%</span>
+              <i></i>
+            </div>
+            <p>對手有 31% 回到追身位；樣本 29 球，其中 3 球影片需複核。</p>
+          </article>
+          <article class="pattern-card">
+            <p class="mono">TOP PATTERN / 29 SAMPLES</p>
+            <h3>反手短發球後，<br>準備追身位的第三板。</h3>
+            <div class="rate"><strong>68%</strong><span>此模式下<br>我方得分率</span></div>
+            <ul><li><span>正手搶攻</span><strong>11 / 15</strong></li><li><span>反手擰拉</span><strong>5 / 9</strong></li><li><span>控制短球</span><strong>3 / 5</strong></li></ul>
+            <button id="sendToTraining">送到訓練任務 →</button>
+          </article>
+          <article class="compare-card">
+            <div class="card-title"><span>局間變化</span><strong>第 1 局 vs 第 4 局</strong></div>
+            <div class="bars">
+              <div><span>發球後主動進攻</span><i><b style="--w:48%"></b><em style="--w:71%"></em></i><strong>+23%</strong></div>
+              <div><span>接發球搶攻成功</span><i><b style="--w:54%"></b><em style="--w:62%"></em></i><strong>+8%</strong></div>
+              <div><span>長回合得分率</span><i><b style="--w:61%"></b><em style="--w:44%"></em></i><strong>-17%</strong></div>
+            </div>
+            <p>第四局主動進攻提升，但 6 板以上長回合下降。賽後需檢查是否與體能、選擇或對手調整有關。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="training section" id="training">
+      <div class="heading"><div><p class="kicker dark">COACH TASK</p><h2>洞察必須落到下一次訓練。</h2></div><p>系統先建立草稿，教練確認內容、負荷與成功條件後才發給球員。</p></div>
+      <div class="task-layout">
+        <div class="task-builder card">
+          <div class="card-title"><span>任務草稿</span><strong id="draftState">尚未帶入洞察</strong></div>
+          <label>訓練主題<input id="taskTitle" value="" placeholder="從戰術洞察帶入"></label>
+          <div class="form-row"><label>組數<select id="sets"><option>4 組</option><option>6 組</option></select></label><label>每組球數<select><option>8 球</option><option>10 球</option></select></label></div>
+          <label>成功條件<textarea id="successRule" rows="3" placeholder="例：發短球後第三板主動進攻達 6/8 球"></textarea></label>
+          <label>教練提醒<textarea id="coachCue" rows="3" placeholder="寫給球員的執行提醒"></textarea></label>
+          <button id="approveTask" disabled>教練核准並發送</button>
+        </div>
+        <aside class="task-preview">
+          <p class="mono">NEXT SESSION · 06/27</p><h3 id="previewTitle">等待建立任務</h3>
+          <div class="target"><span>成功門檻</span><strong id="previewRule">—</strong></div>
+          <dl><div><dt>對象</dt><dd>林子翔 · U18</dd></div><div><dt>場地</dt><dd>古坑桌球村 · 03 桌</dd></div><div><dt>複核</dt><dd>教練賽後影片標記</dd></div></dl>
+          <div class="approval" id="taskApproval"><i></i><span><small>STATUS</small><strong>等待教練建立</strong></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="market">
+      <div class="section market-grid">
+        <div><p class="kicker">LOCAL SPORTS BUSINESS</p><h2>從一座球館，建立選手培訓與地方運動服務。</h2><p>正式公開資料顯示，團隊以古坑桌球村為場域，結合運動科學、數位訓練、公益樂齡與地方體驗。原型商業假設聚焦球館、校隊與賽事服務。</p></div>
+        <div class="models"><article><span>01</span><h3>球館教練版</h3><p>球員、比賽、訓練任務與長期紀錄。</p><strong>月費 / 席次</strong></article><article><span>02</span><h3>球隊賽季版</h3><p>多人標記、對手資料庫與賽後報告。</p><strong>賽季方案</strong></article><article><span>03</span><h3>賽事分析服務</h3><p>影片標記、戰術報告與教練複盤。</p><strong>按場計價</strong></article></div>
+      </div>
+    </section>
+
+    <details class="sources"><summary>正式來源與原型限制</summary><div><p>正式作品：111 年創業歸故里「承鴻企業行—數位桌球技戰術記錄與分析平台」，獲亞軍與服務推廣獎。雲林縣政府公開資料指出，團隊由桌球館出發，主打運動科學，並以自行研發的「桌球超新星」發展數位訓練模式。</p><p>本頁並非原團隊產品。所有選手、比分、標記、戰術比例、商業方案與成效皆為模擬；系統洞察不可取代教練判讀，也不應用來自動評定選手能力或選拔資格。</p></div></details>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

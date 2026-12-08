@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="空中護理站概念原型：居家傷口紀錄、AI 風險分流、護理師複核與追蹤計畫。">
+    <title>空中護理站｜居家傷口照護協作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="空中護理站首頁">
+        <span class="brand-symbol" aria-hidden="true">
+          <i></i><i></i>
+        </span>
+        <span>
+          <strong>空中護理站</strong>
+          <small>AIR NURSING STATION</small>
+        </span>
+      </a>
+      <nav aria-label="主要功能">
+        <button type="button" class="nav-link active" data-scroll="#home">今日照護</button>
+        <button type="button" class="nav-link" data-scroll="#assessment">提交紀錄</button>
+        <button type="button" class="nav-link" data-scroll="#review">護理複核</button>
+        <button type="button" class="nav-link" data-scroll="#outcomes">驗證成效</button>
+      </nav>
+      <div class="shift-status">
+        <span aria-hidden="true"></span>
+        南區照護班 · 3 人在線
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">114 創業歸故里 · 高雄市 · 實踐級</p>
+          <h1>把返家後的每一次變化，<em>送到護理師看得見的地方。</em></h1>
+          <p class="hero-lede">
+            家屬用一致格式記錄傷口與身體狀態，系統只做風險排序；
+            護理師檢查完整脈絡後，才決定追蹤、聯繫或轉介。
+          </p>
+          <div class="hero-actions">
+            <button id="startAssessment" class="primary-action" type="button">
+              建立今日照護紀錄
+              <span aria-hidden="true">↘</span>
+            </button>
+            <a href="#review">查看待複核個案 <b>06</b></a>
+          </div>
+          <ul class="trust-list">
+            <li><span>01</span>不提供自動診斷</li>
+            <li><span>02</span>高風險一定人工複核</li>
+            <li><span>03</span>每次決策留下依據</li>
+          </ul>
+        </div>
+
+        <div class="hero-console">
+          <div class="console-top">
+            <span>SHIFT BOARD / 09:20</span>
+            <span class="live-dot">護理班在線</span>
+          </div>
+          <div class="queue-number">
+            <span>等待護理複核</span>
+            <strong id="heroQueueCount">06</strong>
+            <small>2 筆需在 30 分鐘內聯繫</small>
+          </div>
+          <div class="triage-row">
+            <article class="urgent">
+              <span>優先聯繫</span>
+              <strong id="urgentCount">2</strong>
+            </article>
+            <article>
+              <span>今日追蹤</span>
+              <strong>14</strong>
+            </article>
+            <article>
+              <span>資料完整</span>
+              <strong id="completeRate">91%</strong>
+            </article>
+          </div>
+          <div class="next-case">
+            <span class="case-avatar">林</span>
+            <div>
+              <small>下一筆個案</small>
+              <strong>林女士 · 術後第 6 天</strong>
+              <p>體溫上升、疼痛增加、滲液描述待確認</p>
+            </div>
+            <span class="priority-label">P1</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="medical-boundary" role="note">
+        <strong>照護邊界</strong>
+        <span>
+          本頁是靜態概念原型，所有個案與分數皆為模擬。AI 只協助整理紀錄與排序，
+          不診斷感染、不取代醫師或護理師，也不適用於緊急狀況；如有嚴重不適應立即聯繫當地緊急醫療服務。
+        </span>
+      </aside>
+
+      <section class="workflow-strip" aria-label="核心照護流程">
+        <article class="active"><span>01</span><div><strong>居家紀錄</strong><small>症狀、照片品質、體溫與疼痛</small></div></article>
+        <article><span>02</span><div><strong>規則分流</strong><small>完整度、警訊與時間變化</small></div></article>
+        <article><span>03</span><div><strong>護理複核</strong><small>人工確認與聯繫紀錄</small></div></article>
+        <article><span>04</span><div><strong>照護追蹤</strong><small>下一次紀錄與轉介狀態</small></div></article>
+      </section>
+
+      <section class="assessment-section" id="assessment">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HOME CHECK-IN</p>
+            <h2>先把「今天和昨天哪裡不同」記清楚</h2>
+          </div>
+          <p>表單會檢查資料是否足夠提供護理師判讀。風險分數是原型規則，不是醫療診斷。</p>
+        </div>
+
+        <div class="assessment-layout">
+          <section class="patient-panel">
+            <div class="panel-kicker">照護對象</div>
+            <div id="patientList" class="patient-list"></div>
+            <div class="care-context">
+              <span>目前照護計畫</span>
+              <strong id="carePlanTitle">腹部術後傷口 · 每日一次</strong>
+              <p id="carePlanOwner">負責護理師：陳護理師</p>
+            </div>
+          </section>
+
+          <form id="assessmentForm" class="assessment-form">
+            <div class="form-header">
+              <div>
+                <span>今日紀錄</span>
+                <h3 id="assessmentTitle">林女士 · 術後第 6 天</h3>
+              </div>
+              <span id="draftStatus">尚未送出</span>
+            </div>
+
+            <fieldset>
+              <legend>今天觀察到哪些變化？</legend>
+              <div class="symptom-grid">
+                <label><input type="checkbox" name="symptom" value="redness"><span>紅的範圍增加</span></label>
+                <label><input type="checkbox" name="symptom" value="heat"><span>觸感較熱</span></label>
+                <label><input type="checkbox" name="symptom" value="swelling"><span>腫脹增加</span></label>
+                <label><input type="checkbox" name="symptom" value="drainage"><span>滲液增加或混濁</span></label>
+              </div>
+            </fieldset>
+
+            <div class="input-row">
+              <label>
+                <span>體溫</span>
+                <div class="number-input"><input id="temperature" type="number" min="34" max="42" step="0.1" value="37.4"><b>°C</b></div>
+              </label>
+              <label>
+                <span>疼痛程度 <b id="painValue">4</b>/10</span>
+                <input id="painLevel" type="range" min="0" max="10" value="4">
+              </label>
+              <label>
+                <span>滲液描述</span>
+                <select id="drainage">
+                  <option value="none">沒有</option>
+                  <option value="clear">少量、透明</option>
+                  <option value="cloudy">混濁或顏色改變</option>
+                  <option value="unknown">無法判斷</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="photo-check">
+              <div class="photo-preview" aria-hidden="true">
+                <span class="focus-frame"></span>
+                <span class="scale-mark">2 cm</span>
+              </div>
+              <div>
+                <span>照片品質檢查</span>
+                <strong id="photoQuality">光線足夠 · 距離可比較</strong>
+                <ul>
+                  <li>避免濾鏡與過度裁切</li>
+                  <li>同一角度並放入尺寸參考</li>
+                  <li>照片只供照護團隊複核</li>
+                </ul>
+              </div>
+              <button id="retakePhoto" type="button" class="secondary-action">模擬重拍</button>
+            </div>
+
+            <label class="note-field">
+              <span>補充說明</span>
+              <textarea id="careNote" rows="3" placeholder="例如：今天走動後疼痛增加，敷料更換時間為上午 8:30。"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <span id="completeness">資料完整度 72%</span>
+              <button class="primary-action" type="submit">送交護理師複核</button>
+            </div>
+          </form>
+
+          <aside class="triage-panel" aria-live="polite">
+            <div class="panel-kicker">分流預覽</div>
+            <div id="triageResult" class="triage-result"></div>
+            <div class="model-card">
+              <span>規則版本</span>
+              <strong>HOME-WOUND 0.6</strong>
+              <p>依資料完整度、體溫、疼痛變化與使用者回報警訊排序；不含影像診斷。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="review-section" id="review">
+        <div class="section-heading inverse">
+          <div>
+            <p class="eyebrow">NURSE REVIEW DESK</p>
+            <h2>護理師看的是完整脈絡，不是一個分數</h2>
+          </div>
+          <p>每項建議均需核對照片品質、症狀變化、既有照護計畫與聯繫結果。</p>
+        </div>
+
+        <div class="review-layout">
+          <section class="review-queue">
+            <div class="dark-title"><span>待複核佇列</span><strong id="queueLabel">6 筆</strong></div>
+            <div id="reviewQueue"></div>
+          </section>
+
+          <section class="case-review">
+            <div class="case-review-head">
+              <div>
+                <span>目前個案</span>
+                <h3 id="reviewName">林女士 · 術後第 6 天</h3>
+              </div>
+              <span id="reviewPriority" class="priority-badge">30 分鐘內聯繫</span>
+            </div>
+
+            <div class="comparison">
+              <article>
+                <span>昨日</span>
+                <div class="wound-visual previous" aria-hidden="true"><i></i></div>
+                <small>疼痛 3 / 體溫 36.9°C</small>
+              </article>
+              <div class="comparison-arrow" aria-hidden="true">→</div>
+              <article>
+                <span>今日</span>
+                <div class="wound-visual current" aria-hidden="true"><i></i></div>
+                <small id="todaySummary">疼痛 4 / 體溫 37.4°C</small>
+              </article>
+            </div>
+
+            <div class="evidence-list" id="evidenceList"></div>
+
+            <div class="review-decision">
+              <span>護理師決策</span>
+              <div class="decision-options">
+                <button type="button" data-decision="track">持續追蹤</button>
+                <button type="button" data-decision="call" class="selected">電話評估</button>
+                <button type="button" data-decision="refer">轉介院所</button>
+              </div>
+              <label>
+                <span>決策依據</span>
+                <textarea id="decisionReason" rows="3">先電話確認滲液顏色、紅腫範圍與全身不適；若警訊持續或加重，依原照護院所流程轉介。</textarea>
+              </label>
+              <button id="confirmDecision" class="confirm-button" type="button">確認並建立追蹤任務</button>
+            </div>
+          </section>
+
+          <aside class="timeline-panel">
+            <div class="dark-title"><span>照護時間線</span><strong>可稽核</strong></div>
+            <ol id="careTimeline"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="outcomes-section" id="outcomes">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIELD VALIDATION</p>
+            <h2>評估照護協作，不宣稱 AI 診斷準確率</h2>
+          </div>
+          <p>本原型建議先驗證紀錄完整度、聯繫時效、護理工作量與照護計畫完成率。</p>
+        </div>
+
+        <div class="outcome-grid">
+          <article class="outcome-card featured">
+            <span>模擬聯繫時效</span>
+            <strong>18 min</strong>
+            <p>從居家紀錄送出到護理師完成首次聯繫的中位時間。</p>
+            <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="outcome-card"><span>資料一次完整率</span><strong>91%</strong><p>照片、症狀、體溫與疼痛資料無需再次補件。</p></article>
+          <article class="outcome-card"><span>計畫內追蹤完成</span><strong>84%</strong><p>在護理師設定的下一個追蹤時間完成紀錄。</p></article>
+          <article class="outcome-card"><span>人工複核覆蓋</span><strong>100%</strong><p>所有高優先紀錄均由具資格照護人員確認。</p></article>
+        </div>
+
+        <div class="market-model">
+          <div>
+            <p class="eyebrow">MARKET & BUSINESS</p>
+            <h3>從出院後斷點，切入院所與居家護理協作。</h3>
+            <p>以下為概念原型商業假設，不代表原團隊實際客戶、價格或合作成果。</p>
+          </div>
+          <dl>
+            <div><dt>主要使用者</dt><dd>病人與家屬、居家護理師、傷口照護團隊</dd></div>
+            <div><dt>付費者</dt><dd>醫療院所、居家護理機構、術後照護方案</dd></div>
+            <div><dt>現有替代</dt><dd>電話、通訊軟體照片、紙本紀錄與分散門診追蹤</dd></div>
+            <div><dt>收入方向</dt><dd>機構導入、照護席次、個案月費與系統整合</dd></div>
+            <div><dt>下一步驗證</dt><dd>比較導入前後補件次數、聯繫時效與護理師每案工時</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>AIR NURSING STATION / CONCEPT PROTOTYPE</strong>
+        <span>依正式競賽公開名稱建立的獨立概念原型。</span>
+      </div>
+      <details>
+        <summary>來源、警訊依據與限制</summary>
+        <p>
+          競賽來源為 114 年創業歸故里驗證輔導計畫，意恩醫研有限公司「空中護理站－用 AI 翻轉居家傷口照護」。
+          感染警訊參考 CDC 與公立醫療機構公開衛教；原型規則與個案均為模擬，不是臨床工具。
+        </p>
+        <div class="source-links">
+          <a href="https://sccontest.tca.org.tw/content/display#sectionA" target="_blank" rel="noreferrer">官方競賽名單</a>
+          <a href="https://www.cdc.gov/surgical-site-infections/about/index.html" target="_blank" rel="noreferrer">CDC 傷口感染警訊</a>
+          <a href="https://www.fda.gov/medical-devices/software-medical-device-samd/transparency-machine-learning-enabled-medical-devices-guiding-principles" target="_blank" rel="noreferrer">AI 醫材透明原則</a>
+        </div>
+      </details>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

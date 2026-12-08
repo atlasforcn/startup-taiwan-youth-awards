@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>醫線教育醫療學習平台原型</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- repo-snapshot:start -->
+    <section class="repo-snapshot repo-snapshot--learning" aria-label="專案辨識預覽：醫線教育" style="--snap-bg: #f0f8f6; --snap-bg-2: #dbece8; --snap-ink: #182b29; --snap-muted: #5d6d69; --snap-accent: #248f80; --snap-accent-2: #2f70c9;">
+      <div class="snapshot-copy">
+        <p class="snapshot-kicker">Medical learning path</p>
+        <div class="snapshot-name">醫線教育</div>
+        <p class="snapshot-tagline">醫療課程、題庫弱點和學習進度，第一眼要像專為醫學生設計的訓練平台。</p>
+        <div class="snapshot-chips" aria-label="核心辨識元素">
+        <span>醫療課程</span>
+        <span>題庫弱點</span>
+        <span>進度追蹤</span>
+        </div>
+      </div>
+      <div class="snapshot-scene" aria-hidden="true">
+        <div class="snapshot-device">
+          <div class="snapshot-device-head">
+            <span>Study path</span>
+            <strong>心電圖判讀訓練</strong>
+          </div>
+          <div class="snapshot-visual snapshot-visual--learning">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="snapshot-data-row">
+          <span><b>64%</b>完成</span>
+          <span><b>18</b>題目</span>
+          <span><b>5</b>弱點</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- repo-snapshot:end -->
+    <div class="demo-boundary" role="note">
+      <strong>Prototype</strong>
+      <span>靜態醫療教育原型；案例、分數與回饋皆為模擬，只用於學習與教師討論，不構成診斷、治療或臨床能力認證，也不可用於真實病人決策。</span>
+    </div>
+    <main class="edu-app">
+      <section class="hero">
+        <div>
+          <p>醫線教育 / U-start 114</p>
+          <h1>把醫療課程、題庫與學習弱點整合成可追蹤的線上教育平台。</h1>
+        </div>
+        <div class="progress-card">
+          <span>本週進度</span>
+          <strong id="weeklyProgress">0%</strong>
+          <small>學習進度，不等同臨床勝任</small>
+        </div>
+      </section>
+
+      <section class="learning-metrics" aria-label="學習驗證摘要">
+        <article><span>本週案例</span><strong>18</strong><small>含 4 筆反例題</small></article>
+        <article><span>教師複核</span><strong>12</strong><small>6 筆等待回饋</small></article>
+        <article><span>解題信心校準</span><strong id="confidenceGap">−14</strong><small>主觀信心與答題結果差距</small></article>
+        <article><span>教育用途</span><strong>100%</strong><small>不連接臨床病歷或醫囑</small></article>
+      </section>
+
+      <section class="layout">
+        <div class="panel courses">
+          <div class="panel-head">
+            <div>
+              <p>Curriculum</p>
+              <h2>課程與題庫</h2>
+            </div>
+            <select id="trackFilter">
+              <option value="all">全部科別</option>
+              <option value="emergency">急診</option>
+              <option value="nursing">護理</option>
+              <option value="public">公衛</option>
+            </select>
+          </div>
+          <div id="courseList" class="course-list"></div>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p>Practice</p>
+                <h2>今日題目</h2>
+              </div>
+            </div>
+            <div id="questionBox" class="question-box"></div>
+            <div id="answerOptions" class="answer-options"></div>
+            <label class="confidence-control">
+              <span>作答信心 <b id="confidenceValue">70</b>%</span>
+              <input id="answerConfidence" type="range" min="20" max="100" value="70">
+            </label>
+            <button id="answerButton" type="button">提交練習答案</button>
+            <div id="feedbackBox" class="feedback-box" aria-live="polite"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p>Weak points</p>
+                <h2>弱點分析</h2>
+              </div>
+            </div>
+            <div id="weakList" class="weak-list"></div>
+          </section>
+
+          <section class="panel mentor">
+            <div class="panel-head">
+              <div>
+                <p>Teacher room</p>
+                <h2>師生互動</h2>
+              </div>
+            </div>
+            <form id="messageForm" class="stack">
+              <input name="message" required placeholder="輸入想問老師的題目">
+              <button type="submit">送出提問</button>
+            </form>
+            <div id="messageList" class="message-list"></div>
+          </section>
+
+          <details class="panel source">
+            <summary>比賽來源</summary>
+            <div class="source-body">
+              <strong>U-start 創新創業計畫 / 114 年度第二階段績優團隊</strong>
+              <p>作品：醫線教育。學校：臺北醫學大學。公司：醫線教育有限公司。</p>
+              <a href="https://ustart.yda.gov.tw/p/405-1000-2178,c147.php?Lang=zh-tw" target="_blank" rel="noreferrer">官方得獎名單</a>
+            </div>
+          </details>
+        </aside>
+      </section>
+
+      <section class="evidence-grid" aria-label="市場、驗證與教育邊界">
+        <article class="evidence-panel">
+          <p>USER & PROBLEM</p>
+          <h2>把課後「不知道自己錯在哪」變成可追蹤的學習迴圈</h2>
+          <ul>
+            <li><strong>學習者</strong><span>醫療相關科系學生、實習前學員與持續教育使用者</span></li>
+            <li><strong>高頻痛點</strong><span>題目做完只看到對錯，無法整理推理節點與信心偏差</span></li>
+            <li><strong>教師需求</strong><span>快速看出班級共同弱點、反例誤判與需要討論的案例</span></li>
+          </ul>
+        </article>
+
+        <article class="evidence-panel dark">
+          <p>MARKET & BUSINESS</p>
+          <h2>先服務課程與訓練單位，不碰臨床醫囑。</h2>
+          <div class="business-grid">
+            <div><span>付費者</span><strong>學校 / 訓練機構</strong></div>
+            <div><span>收入方向</span><strong>班級授權 / 題庫模組</strong></div>
+            <div><span>替代方案</span><strong>LMS、紙本題庫、群組討論</strong></div>
+            <div><span>驗證指標</span><strong>錯因改善 / 教師工時</strong></div>
+          </div>
+          <small>以上為概念原型商業假設，不代表原團隊實際定價或客戶。</small>
+        </article>
+
+        <article class="evidence-panel">
+          <p>VALIDATION GATE</p>
+          <h2>評量「學習改善」，不宣稱可以預測臨床表現</h2>
+          <div class="validation-list">
+            <div><b>01</b><span>比較前後測弱點與信心校準</span></div>
+            <div><b>02</b><span>由教師抽查解析與題目品質</span></div>
+            <div><b>03</b><span>追蹤討論後同類題改善率</span></div>
+            <div><b>04</b><span>禁止將分數作為獨立臨床資格認證</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="audit-panel" aria-label="學習與教師紀錄">
+        <div>
+          <p>LEARNING AUDIT</p>
+          <h2>答案、信心與教師回饋都留下紀錄</h2>
+        </div>
+        <ol id="learningLog"></ol>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

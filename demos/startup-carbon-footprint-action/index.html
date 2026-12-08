@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="碳足跡行動 APP 概念原型：透明記錄生活行為、估算碳排、建立減碳任務與團隊挑戰。">
+  <title>TRACE / LESS｜把碳排變成今天可做的事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><span>T/L</span><strong>TRACE / LESS<small>DAILY CARBON ACTION LOG</small></strong></a>
+    <nav><button data-scroll="#log" class="active">今天</button><button data-scroll="#actions">行動</button><button data-scroll="#team">團隊</button></nav>
+    <div class="factor-status"><i></i><span>係數版本</span><strong>2026.02</strong></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">HEALTHY × HAPPY 2023 · 第一名</p>
+        <h1>不要只看一個碳分數。<br><em>看清楚哪個行為，值得先改。</em></h1>
+        <p>從交通、飲食、住宅與消費記錄日常活動。每筆估算都保留活動量、排放係數、年份與資料品質，讓行動可追蹤，也讓不確定性可被看見。</p>
+        <a href="#log">記錄今天第一筆 <span>↓</span></a>
+      </div>
+      <div class="hero-meter">
+        <div class="meter-head"><span>JUNE / WEEK 04</span><strong>PERSONAL VIEW</strong></div>
+        <div class="big-number"><strong id="weekTotal">23.8</strong><span>kg CO₂e<br>本週估算</span></div>
+        <div class="meter-track"><i></i><b></b></div>
+        <div class="meter-legend"><span>本週目前</span><span>個人四週基準 31.4</span></div>
+        <div class="category-bars">
+          <div><span>交通</span><i><b style="--w:71%"></b></i><strong>12.6</strong></div>
+          <div><span>飲食</span><i><b style="--w:42%"></b></i><strong>6.1</strong></div>
+          <div><span>住宅</span><i><b style="--w:29%"></b></i><strong>3.8</strong></div>
+          <div><span>消費</span><i><b style="--w:12%"></b></i><strong>1.3</strong></div>
+        </div>
+        <p>比較基準只使用你的近四週資料，不做跨使用者排名。</p>
+      </div>
+    </section>
+
+    <section class="boundary"><span>生活估算 ≠ 正式碳盤查</span><strong>活動量 × 排放係數 = 估算值</strong><span>係數與方法會更新</span></section>
+
+    <section class="log-section shell" id="log">
+      <div class="heading"><div><p class="kicker dark">LOG AN ACTIVITY</p><h2>先記行為，再看算法。</h2></div><p>快速模式適合建立概念，個人化輸入更接近實際生活；兩者都不是精密量測，也不應混用為企業法定揭露。</p></div>
+      <div class="log-layout">
+        <article class="input-card">
+          <div class="card-head"><span>新增生活紀錄</span><strong id="stepLabel">01 / 03</strong></div>
+          <div class="category-tabs" role="tablist">
+            <button class="selected" data-category="transport">交通</button><button data-category="food">飲食</button><button data-category="home">住宅</button><button data-category="purchase">消費</button>
+          </div>
+          <label>行為<select id="activityType"></select></label>
+          <div class="field-row"><label id="amountLabel">距離<input id="amountInput" type="number" min="0" step="0.1" value="8"></label><label>單位<input id="unitInput" value="公里" readonly></label></div>
+          <label>資料模式<select id="dataMode"><option value="personal">個人化輸入</option><option value="quick">快速估算</option></select></label>
+          <button id="calculate" type="button">查看估算明細 <span>→</span></button>
+        </article>
+
+        <article class="formula-card">
+          <div class="card-head"><span>估算明細</span><strong id="qualityBadge">個人輸入</strong></div>
+          <p class="formula-title" id="formulaTitle">捷運 · 8 公里</p>
+          <div class="formula">
+            <div><strong id="formulaAmount">8</strong><span>公里</span></div><b>×</b><div><strong id="formulaFactor">0.035</strong><span>kg CO₂e / 公里</span></div><b>=</b><div class="result"><strong id="formulaResult">0.28</strong><span>kg CO₂e</span></div>
+          </div>
+          <dl>
+            <div><dt>係數來源</dt><dd id="factorSource">原型示範係數；正式值應依環境部或運具資料更新</dd></div>
+            <div><dt>係數年份</dt><dd id="factorYear">2026 示範版</dd></div>
+            <div><dt>不確定性</dt><dd id="uncertainty">未含尖離峰、載客率與路線差異</dd></div>
+          </dl>
+          <button id="saveRecord" type="button">確認並加入今天</button>
+        </article>
+
+        <aside class="today-card">
+          <div class="card-head"><span>今天的紀錄</span><strong id="todayCount">3 筆</strong></div>
+          <div id="todayLog">
+            <div><span>08:40</span><p><strong>捷運 · 8 公里</strong><small>0.28 kg CO₂e · 個人輸入</small></p></div>
+            <div><span>12:20</span><p><strong>植物性午餐 · 1 份</strong><small>0.62 kg CO₂e · 快速估算</small></p></div>
+            <div><span>07:10</span><p><strong>冷氣 · 2 小時</strong><small>0.81 kg CO₂e · 個人輸入</small></p></div>
+          </div>
+          <div class="today-total"><span>今日估算</span><strong id="todayTotal">1.71 kg</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="actions-section" id="actions">
+      <div class="shell">
+        <div class="heading light"><div><p class="kicker">ACTION, NOT GUILT</p><h2>把最大來源，轉成一個做得到的改變。</h2></div><p>任務優先考慮影響、可行性和持續性。完成一項行動不等於抵銷其他排放，也不提供碳中和宣稱。</p></div>
+        <div class="action-grid">
+          <article class="action-card featured" data-task="通勤兩天改搭大眾運輸">
+            <span>HIGH IMPACT / 7 DAYS</span><h3>通勤兩天改搭大眾運輸</h3><p>依你近四週交通紀錄，這是目前最可行且影響較大的行動。</p>
+            <div class="saving"><strong>約 -3.4</strong><small>kg CO₂e / 週<br>示範估算</small></div>
+            <button class="join-task">加入本週</button>
+          </article>
+          <article class="action-card" data-task="一週三次低碳午餐"><span>FOOD / 7 DAYS</span><h3>一週三次低碳午餐</h3><p>以少紅肉、當季與減少浪費作為行動提示。</p><div class="saving"><strong>約 -1.2</strong><small>kg CO₂e / 週</small></div><button class="join-task">加入本週</button></article>
+          <article class="action-card" data-task="冷氣提高一度"><span>HOME / 7 DAYS</span><h3>冷氣提高一度</h3><p>依實際使用時間記錄，不以全國平均取代個人資料。</p><div class="saving"><strong>約 -0.8</strong><small>kg CO₂e / 週</small></div><button class="join-task">加入本週</button></article>
+          <aside class="active-task">
+            <p class="mono">ACTIVE MISSION</p><h3 id="activeTaskTitle">尚未選擇本週任務</h3>
+            <div class="progress-ring"><strong id="taskProgress">0/2</strong><span>完成次數</span></div>
+            <button id="completeTask" disabled>記錄完成一次</button>
+            <small id="taskState">從左側選一個可持續的行動。</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="team-section shell" id="team">
+      <div class="heading"><div><p class="kicker dark">TEAM CHALLENGE</p><h2>團隊看集體進度，不公開個人碳排行。</h2></div><p>企業或校園方案只彙整自願參與者的行動完成率和估算減量；原始生活紀錄預設屬於個人。</p></div>
+      <div class="team-grid">
+        <article class="challenge">
+          <div class="challenge-top"><span>JULY · 21 DAYS</span><strong>12 / 30 人參加</strong></div>
+          <h3>台北辦公室<br>低碳通勤 21 日</h3>
+          <p>共同目標：完成 180 次大眾運輸、步行或自行車通勤。</p>
+          <div class="team-progress"><i><b></b></i><span>78 / 180 次</span></div>
+          <button id="joinChallenge">以匿名代號加入</button>
+        </article>
+        <article class="team-board">
+          <div class="card-head"><span>團隊摘要</span><strong>只顯示彙整資料</strong></div>
+          <div class="team-stats"><div><strong>43%</strong><span>目標進度</span></div><div><strong>68.2</strong><span>kg CO₂e<br>示範減量</span></div><div><strong>4.1</strong><span>次 / 人<br>平均完成</span></div></div>
+          <div class="privacy-note"><i></i><p><strong>個人紀錄不進排行榜</strong><span>管理者只看到參與人數、完成次數和彙整估算。</span></p></div>
+        </article>
+        <article class="esg-card">
+          <p class="mono">EXPORT BOUNDARY</p><h3>可匯出參與報告，不能冒充正式盤查。</h3>
+          <ul><li>方法、係數版本與資料期間</li><li>參與率、任務完成與彙整估算</li><li>不含 Scope 1–3 完整邊界</li><li>不宣稱碳中和或查證通過</li></ul>
+          <button id="previewReport">預覽企業參與報告</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="market">
+      <div class="shell market-grid">
+        <div><p class="kicker dark">BUSINESS MODEL</p><h2>個人免費養成行動，組織為管理與可信報告付費。</h2></div>
+        <div class="models"><article><span>01</span><h3>個人行動版</h3><p>生活記錄、透明估算、任務與個人趨勢。</p><strong>免費入口</strong></article><article><span>02</span><h3>企業／校園版</h3><p>自願挑戰、匿名彙整、活動管理與方法報告。</p><strong>年約 SaaS</strong></article><article><span>03</span><h3>合作任務</h3><p>與交通、餐飲、能源服務設計可驗證行動。</p><strong>專案合作</strong></article></div>
+        <div class="validation"><span>評審要看的驗證</span><p><strong>四週留存</strong>是否真的持續記錄？</p><p><strong>行動完成率</strong>是否高於一般宣導？</p><p><strong>係數追溯率</strong>每筆估算能否說明來源？</p><p><strong>組織續約</strong>報告是否支持後續決策？</p></div>
+      </div>
+    </section>
+
+    <details class="sources"><summary>正式來源、排放係數與原型限制</summary><div><p>正式作品為 2023 第七屆 Healthy × Happy 創新創業競賽第一名：團隊「綠色行動者」、作品「碳足跡行動APP (Carbon Footprint APP)」。官方未公開完整功能，本頁依名稱與生活碳足跡服務需求延伸。</p><p>方法方向參考環境部生活碳足跡計算器與碳足跡排放係數資料集。畫面中的活動、係數、排放、減量與團隊成果全部是模擬。個人生活估算不可作為企業溫室氣體盤查、法定揭露、碳中和或第三方查證結果。</p></div></details>
+  </main>
+  <div class="report-modal" id="reportModal" aria-hidden="true"><button class="modal-backdrop" id="closeReportBackdrop" aria-label="關閉報告"></button><div class="report-paper"><button id="closeReport">×</button><p class="mono">PARTICIPATION REPORT / PREVIEW</p><h2>低碳通勤 21 日<br>參與摘要</h2><dl><div><dt>方法</dt><dd>自願行動次數 × 示範減量係數</dd></div><div><dt>資料期間</dt><dd>2026.07.01—07.21</dd></div><div><dt>參與</dt><dd>12 / 30 人，匿名彙整</dd></div><div><dt>限制</dt><dd>不是 Scope 1–3 盤查，不構成碳中和宣稱</dd></div></dl><strong>PREVIEW ONLY</strong></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

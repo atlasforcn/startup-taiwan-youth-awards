@@ -2,6 +2,20 @@
 
 這個 repo 是大學/青年創業競賽作品的整理網站。目前收錄教育部青年發展署 U-start 創新創業計畫、U-start 原漾計畫、Young 飛全球行動計畫、數位發展部數位產業署創業歸故里驗證輔導計畫、國科會 FITI 創新創業激勵計畫、教育部大專校院創新創業實戰模擬學習平臺，以及全國大專校院 Healthy x Happy 創新創業競賽近年官方績優/得獎/成功案例團隊，並標記哪些作品適合先做成軟體原型。
 
+## 統一維護入口
+
+主網站與 40 個公開 demo 已整併到這個 repository。往後直接修改 `demos/<原 repo 名稱>/`，提交到 `main` 後由同一個 GitHub Pages 網站發布。
+
+- `index.html`、`assets/`、`data/`：主整理網站。
+- `demos/`：40 個公開原型，各自保留 README、來源、程式與示意圖。
+- `data/repository-migration.json`：來源 commit、保留分支及新目錄對照。
+- 原有 repos 保留歷史並於新站驗證完成後封存；分支上的未合併工作仍留在原 repo，沒有擅自合併。
+- 已下架的私人原型維持獨立且不公開，不納入 `demos/`。
+
+本機預覽：在本 repo 執行 `python3 -m http.server 8000`，開啟 `http://localhost:8000/`。
+
+驗證：`python3 scripts/check-monorepo.py`、`node scripts/audit-demos.mjs`。
+
 ## 已整理範圍
 
 - 競賽：U-start 創新創業計畫、U-start 原漾計畫、Young 飛全球行動計畫、創業歸故里驗證輔導計畫、FITI 創新創業激勵計畫、大專校院創新創業實戰模擬學習平臺、Healthy x Happy 創新創業競賽
@@ -9,17 +23,17 @@
 - 屆次：110、111、112、113、114 年度官方績優/得獎/成功案例團隊
 - 收錄：574 筆作品（公開 573 筆，隱藏 1 筆）
 - 可軟體實作候選：378 筆公開候選
-- 已公開原型 repo：40 筆（另 1 筆已隱藏）
-- 目前展示 Demo：[`Law 網之魚 — 法律科技分析，微型創業更安心`](https://atlasforcn.github.io/startup-lawfish-legaltech/)
+- 已公開原型：40 筆（集中於本 repo 的 `demos/`）（另 1 筆已隱藏）
+- 目前展示 Demo：[`Law 網之魚 — 法律科技分析，微型創業更安心`](https://atlasforcn.github.io/startup-taiwan-youth-awards/demos/startup-lawfish-legaltech/)
 - GitHub Pages：https://atlasforcn.github.io/startup-taiwan-youth-awards/
 
 ## GitHub 分類命名
 
-- GitHub owner：`atlasforcn`；主網站與 40 個公開 demo repo 支援 GitHub Pages 瀏覽。
+- GitHub owner：`atlasforcn`；主網站與 40 個公開 demo 統一由本 repo 的 GitHub Pages 發布。
 - 主整理網站 repo：[`startup-taiwan-youth-awards`](https://github.com/atlasforcn/startup-taiwan-youth-awards)
 - 主整理網站 Pages：[`https://atlasforcn.github.io/startup-taiwan-youth-awards/`](https://atlasforcn.github.io/startup-taiwan-youth-awards/)
-- 原型 repo 命名：一律使用 `startup-xxxxx`，每個可實作作品各自獨立一個 repo。
-- 原型 demo Pages：`https://atlasforcn.github.io/startup-xxxxx/`
+- 原型目錄命名：`demos/startup-xxxxx/`，所有公開作品集中於本 repo。
+- 原型 demo Pages：`https://atlasforcn.github.io/startup-taiwan-youth-awards/demos/startup-xxxxx/`
 - 建議 GitHub topic：`taiwan-startup-awards`、`startup-prototype`、`youth-startup`，並依來源加上 `ustart`、`youngfly`、`fiti` 等 topic。
 
 ## 維護政策與聯絡方式

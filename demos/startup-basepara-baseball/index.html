@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Basepara 智慧棒球運科訓練系統概念原型：從動作檢測、教練判讀到訓練處方與複測。">
+    <title>BASELAB｜智慧棒球訓練履歷</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="BASELAB 首頁">
+        <span class="brand-mark">B</span>
+        <span><strong>BASELAB</strong><small>PLAYER DEVELOPMENT OS</small></span>
+      </a>
+      <nav aria-label="主要導覽">
+        <button class="nav-link is-active" type="button" data-scroll="#session">本次檢測</button>
+        <button class="nav-link" type="button" data-scroll="#plan">訓練處方</button>
+        <button class="nav-link" type="button" data-scroll="#progress">進步追蹤</button>
+      </nav>
+      <div class="header-status"><i></i><span>教練工作台</span><strong>12 位球員</strong></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">111 創業歸故里 · 亞軍 / 服務推廣獎</p>
+          <h1>每一次投球，<br><em>都留下可教、可練、可複測</em>的證據。</h1>
+          <p class="hero-lead">把影像動作、球路數據與教練觀察放進同一份球員履歷。系統提出訓練線索，最後由教練決定處方。</p>
+          <div class="hero-actions">
+            <a class="primary-cta" href="#session">查看最新檢測 <span>↘</span></a>
+            <button class="text-cta" type="button" data-scroll="#market">看導入價值</button>
+          </div>
+          <div class="boundary-note">
+            <span>COACH IN CONTROL</span>
+            <p>本頁是概念原型，數據皆為模擬；不做傷病診斷，也不取代教練、運動防護或醫療專業判斷。</p>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="投球動作資料示意">
+          <div class="visual-topline"><span>SESSION / P-0625-07</span><strong>4-CAM SYNC</strong></div>
+          <div class="motion-stage">
+            <div class="stage-grid"></div>
+            <div class="pitcher">
+              <span class="joint head"></span>
+              <span class="bone torso"></span>
+              <span class="bone arm-back"></span>
+              <span class="bone arm-front"></span>
+              <span class="bone leg-load"></span>
+              <span class="bone leg-stride"></span>
+              <span class="joint shoulder"></span>
+              <span class="joint hip"></span>
+              <span class="joint knee"></span>
+              <span class="joint foot"></span>
+            </div>
+            <div class="angle angle-one"><span>42°</span></div>
+            <div class="angle angle-two"><span>87°</span></div>
+            <div class="release-path"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="frame-label">FOOT STRIKE · F184</div>
+          </div>
+          <div class="visual-metrics">
+            <article><span>球速</span><strong>137.4</strong><small>km/h</small></article>
+            <article><span>轉速</span><strong>2,286</strong><small>rpm</small></article>
+            <article><span>出手一致性</span><strong>84</strong><small>/ 100</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="score-strip" aria-label="檢測摘要">
+        <div><span>本次工作流</span><strong>影像檢測 → 教練判讀 → 訓練處方 → 14 日複測</strong></div>
+        <div><span>資料狀態</span><strong class="ready">已完成同步</strong></div>
+        <div><span>決策權</span><strong>教練人工核准</strong></div>
+      </section>
+
+      <section class="workspace section-shell" id="session">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark">LATEST ASSESSMENT</p>
+            <h2>先看球員，再看平均值。</h2>
+          </div>
+          <p>同一個指標對不同年齡、角色與訓練階段可能代表不同意義。這裡以個人基準線和教練目標為主，不做跨球員排名。</p>
+        </div>
+
+        <div class="player-bar">
+          <div class="player-identity">
+            <span class="avatar" id="playerInitial">林</span>
+            <div><small>投手 · U18</small><strong id="playerName">林奕辰</strong><p id="playerMeta">右投 · 18 歲 · 本季第 7 次檢測</p></div>
+          </div>
+          <label>
+            切換球員
+            <select id="playerSelect">
+              <option value="lin">林奕辰 · 投手</option>
+              <option value="chen">陳品叡 · 投手</option>
+              <option value="wu">吳承翰 · 內野手</option>
+            </select>
+          </label>
+          <div class="session-date"><small>檢測日期</small><strong>2026.06.25</strong><span>泰山訓練基地</span></div>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="metric-board panel">
+            <div class="panel-head"><span>表現指標</span><strong>相較個人基準</strong></div>
+            <div class="metric-list" id="metricList"></div>
+            <div class="metric-footnote">數值為概念原型模擬；正式判讀需確認設備、測試流程、樣本品質與教練情境。</div>
+          </article>
+
+          <article class="phase-review panel">
+            <div class="panel-head"><span>動作分期</span><strong id="phaseStatus">前腳落地 · 待教練確認</strong></div>
+            <div class="phase-tabs" role="tablist" aria-label="投球動作分期">
+              <button type="button" class="phase-tab" data-phase="load">蓄力</button>
+              <button type="button" class="phase-tab is-active" data-phase="strike">前腳落地</button>
+              <button type="button" class="phase-tab" data-phase="release">出手</button>
+              <button type="button" class="phase-tab" data-phase="finish">收尾</button>
+            </div>
+            <div class="phase-canvas">
+              <div class="body-map">
+                <span class="map-dot d1"></span><span class="map-dot d2"></span><span class="map-dot d3"></span>
+                <span class="map-line l1"></span><span class="map-line l2"></span><span class="map-line l3"></span>
+                <div class="phase-figure" id="phaseFigure">
+                  <i class="f-head"></i><i class="f-body"></i><i class="f-arm-a"></i><i class="f-arm-b"></i><i class="f-leg-a"></i><i class="f-leg-b"></i>
+                </div>
+              </div>
+              <div class="phase-insight">
+                <p class="insight-label">SYSTEM CUE</p>
+                <h3 id="phaseTitle">髖部先行，但軀幹打開時間偏早。</h3>
+                <p id="phaseCopy">與個人近四次穩定球相比，肩髖分離峰值提前 0.04 秒。這是一個教練觀察線索，不代表單一原因或傷害風險。</p>
+                <div class="confidence"><span>影像可用度</span><div><i id="confidenceBar"></i></div><strong id="confidenceValue">91%</strong></div>
+              </div>
+            </div>
+            <label class="coach-note">教練觀察
+              <textarea id="coachNote" rows="3">前腳落地後先維持胸口方向，下一組用 70% 強度確認節奏。</textarea>
+            </label>
+            <button class="secondary-button" id="saveObservation" type="button">儲存教練判讀</button>
+          </article>
+
+          <article class="evidence-panel panel">
+            <div class="panel-head"><span>證據層</span><strong>不只給一個總分</strong></div>
+            <div class="evidence-stack">
+              <div><span>01</span><p><strong>原始影像</strong>4 機位同步，2 段畫面需人工排除遮擋。</p></div>
+              <div><span>02</span><p><strong>個人基準</strong>比較近 28 日穩定球，不使用陌生球員平均值。</p></div>
+              <div><span>03</span><p><strong>教練註記</strong>系統線索需與球種、疲勞、課表和現場觀察一起判讀。</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="plan-section" id="plan">
+        <div class="section-shell">
+          <div class="section-heading light">
+            <div><p class="eyebrow">COACH-BUILT PROGRAM</p><h2>把分析變成下一次可執行的課表。</h2></div>
+            <p>系統可以推薦訓練方向，但負荷、強度、組數與是否執行，必須由教練依球員狀況確認。</p>
+          </div>
+
+          <div class="plan-layout">
+            <div class="drill-library">
+              <div class="library-head"><span>建議練習</span><strong id="planCount">已選 2 / 3</strong></div>
+              <article class="drill-card is-selected" data-drill="分腿跪姿旋轉傳球">
+                <div><span>01 · 動力鏈</span><h3>分腿跪姿旋轉傳球</h3><p>降低下肢變因，讓球員感受髖部先行與軀幹延遲。</p></div>
+                <button type="button" class="add-drill">已加入</button>
+              </article>
+              <article class="drill-card is-selected" data-drill="節奏式牛棚 70%">
+                <div><span>02 · 投球節奏</span><h3>節奏式牛棚 70%</h3><p>以低強度重複前腳落地到出手的順序，保留教練即時回饋。</p></div>
+                <button type="button" class="add-drill">已加入</button>
+              </article>
+              <article class="drill-card" data-drill="出手點走廊">
+                <div><span>03 · 一致性</span><h3>出手點走廊</h3><p>用視覺目標確認出手高度與橫向位置的個人穩定區間。</p></div>
+                <button type="button" class="add-drill">加入課表</button>
+              </article>
+            </div>
+
+            <aside class="plan-summary">
+              <p class="summary-kicker">14-DAY CYCLE</p>
+              <h3>林奕辰 · 動作節奏週期</h3>
+              <div class="calendar-row"><span>週一<strong>檢測</strong></span><span>週三<strong>技術</strong></span><span>週五<strong>牛棚</strong></span><span>下週三<strong>複測</strong></span></div>
+              <dl>
+                <div><dt>本期目標</dt><dd>維持球速，同時把前腳落地至軀幹開啟時間拉回個人穩定區間</dd></div>
+                <div><dt>觀察指標</dt><dd>節奏差、出手點離散、主觀用力感與教練動作品質</dd></div>
+                <div><dt>停止條件</dt><dd>疼痛、不適、動作品質明顯下降或教練判定不宜繼續</dd></div>
+              </dl>
+              <div class="approval-state" id="approvalState"><i></i><span><small>STATUS</small><strong>等待教練核准</strong></span></div>
+              <button class="approve-button" id="approvePlan" type="button">核准並建立球員任務 <span>→</span></button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="progress-section section-shell" id="progress">
+        <div class="section-heading">
+          <div><p class="eyebrow dark">LONGITUDINAL VIEW</p><h2>不是追求一次高分，而是看變化是否可重現。</h2></div>
+          <p>進步追蹤同時保留表現、穩定性、負荷與教練紀錄，避免只用球速定義訓練成果。</p>
+        </div>
+
+        <div class="progress-grid">
+          <article class="trend-panel panel">
+            <div class="panel-head"><span>28 日趨勢</span><strong>球速 / 出手一致性</strong></div>
+            <div class="trend-chart" aria-label="28 日趨勢圖">
+              <div class="chart-y"><span>140</span><span>135</span><span>130</span><span>125</span></div>
+              <div class="chart-area">
+                <i class="gridline g1"></i><i class="gridline g2"></i><i class="gridline g3"></i><i class="gridline g4"></i>
+                <svg viewBox="0 0 700 240" role="img" aria-label="球速與一致性趨勢線">
+                  <polyline class="line-speed" points="10,184 118,170 228,142 338,154 448,104 558,92 688,78"></polyline>
+                  <polyline class="line-control" points="10,164 118,150 228,158 338,120 448,130 558,86 688,96"></polyline>
+                  <g class="speed-points"><circle cx="10" cy="184" r="6"/><circle cx="118" cy="170" r="6"/><circle cx="228" cy="142" r="6"/><circle cx="338" cy="154" r="6"/><circle cx="448" cy="104" r="6"/><circle cx="558" cy="92" r="6"/><circle cx="688" cy="78" r="7"/></g>
+                </svg>
+                <div class="chart-x"><span>5/29</span><span>6/04</span><span>6/09</span><span>6/13</span><span>6/18</span><span>6/22</span><span>6/25</span></div>
+              </div>
+            </div>
+            <div class="chart-legend"><span class="speed">球速 km/h</span><span class="control">出手一致性</span><small>模擬數據</small></div>
+          </article>
+
+          <article class="outcome-panel panel">
+            <div class="panel-head"><span>週期成果</span><strong>教練確認</strong></div>
+            <div class="outcome-score"><strong>+4.8</strong><span>出手一致性<br>相較期初</span></div>
+            <ul>
+              <li><span>球速中位數</span><strong>+2.1 km/h</strong></li>
+              <li><span>出手點離散</span><strong>-11%</strong></li>
+              <li><span>完成課表</span><strong>8 / 9</strong></li>
+              <li><span>不適回報</span><strong>0 次</strong></li>
+            </ul>
+            <p>此成果只代表本原型的模擬週期，不可推論為原團隊實際驗證結果。</p>
+          </article>
+
+          <article class="timeline-panel panel">
+            <div class="panel-head"><span>訓練履歷</span><strong>最近 3 筆</strong></div>
+            <div class="timeline" id="activityTimeline">
+              <div><time>06.25</time><span><strong>完成動作檢測</strong><small>4 機位 · 18 球 · 教練待核准</small></span></div>
+              <div><time>06.22</time><span><strong>牛棚課表完成</strong><small>主觀用力 7/10 · 動作品質穩定</small></span></div>
+              <div><time>06.18</time><span><strong>出手點複測</strong><small>離散範圍較期初下降 8%</small></span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="market-section" id="market">
+        <div class="section-shell market-grid">
+          <div class="market-copy">
+            <p class="eyebrow">MARKET & OPERATIONS</p>
+            <h2>賣的不是一張檢測報告，<br>而是可持續的球員發展循環。</h2>
+            <p>場館、球隊與教練需要把設備資料、教學判讀、課表執行和長期履歷串起來；球員與家長則需要看懂「下一步練什麼」以及「有沒有穩定進步」。</p>
+          </div>
+          <div class="business-cards">
+            <article><span>01</span><h3>場館方案</h3><p>檢測席次、球員履歷、教練工作台與設備資料整合的年度授權。</p><strong>B2B SaaS + 導入</strong></article>
+            <article><span>02</span><h3>球隊方案</h3><p>批次檢測、週期課表、教練協作與球員發展報告。</p><strong>Season plan</strong></article>
+            <article><span>03</span><h3>個人服務</h3><p>單次檢測、教練判讀與複測週期，作為場館服務入口。</p><strong>Assessment package</strong></article>
+          </div>
+          <div class="validation-box">
+            <span>下一步必驗證</span>
+            <div><strong>教練採用率</strong><small>建議有多少被採納、修改或拒絕？</small></div>
+            <div><strong>球員留存</strong><small>完成第一次檢測後，有多少進入課表與複測？</small></div>
+            <div><strong>場館效率</strong><small>每位球員的資料整理與報告時間是否下降？</small></div>
+            <div><strong>成果可信度</strong><small>相同流程能否在不同機位、教練與日期重現？</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="source-section">
+        <details>
+          <summary>正式作品來源、原型限制與資料聲明</summary>
+          <div>
+            <p>本概念原型依 111 年創業歸故里得獎名單中的「鈞泰運動數位科技／Basepara智慧棒球運科訓練系統」建立。官方 Basepara 網站與 2026 AI TAIWAN 展商資料顯示，其公開能力包含 AI 動作辨識、3D 生物力學分析、非接觸動態捕捉、AI 高速攝影、訓練履歷與智慧場館應用。</p>
+            <p>本頁不是原團隊正式產品，也未使用其未公開資料。所有球員、介面、課表、指標、價格方向與成效數字皆為設計示範。未成年人資料、影像同意、資料保存與角色權限，真實產品都需另行完成法規與資安設計。</p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

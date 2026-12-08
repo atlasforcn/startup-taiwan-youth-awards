@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eatzy 健康餐地圖概念原型：依健康元素、距離與偏好搜尋餐點，完成比較、訂餐與餐後回饋。">
+  <title>EATZY｜今天附近，吃得剛剛好</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Kaisei+Decol:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Eatzy 首頁"><span>e</span><strong>eatzy<small>健康餐地圖</small></strong></a>
+    <nav aria-label="主要導覽">
+      <button class="nav-button active" data-scroll="#discover">附近餐點</button>
+      <button class="nav-button" data-scroll="#compare">餐點比較</button>
+      <button class="nav-button" data-scroll="#track">飲食回顧</button>
+    </nav>
+    <button class="cart-chip" id="openCart" type="button"><span>今日餐袋</span><strong id="cartCount">0</strong></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Healthy × Happy 2024 · 優勝獎</p>
+        <h1>不是找「最健康」，<br>是找今天附近<em>最適合你</em>的一餐。</h1>
+        <p>把距離、飲食偏好、店家健康元素與餐點資訊放在同一張地圖。Eatzy 幫你縮小選擇，不替你做醫療或營養治療決策，也不可取代營養師或醫師。</p>
+        <div class="hero-search">
+          <label><span>今天在哪裡？</span><input id="locationInput" value="台北車站" aria-label="搜尋地點"></label>
+          <button id="searchNearby" type="button">找 15 分鐘內的餐點 <span>↗</span></button>
+        </div>
+        <div class="trust-line"><i></i><span>餐點數據標示來源與更新日</span><i></i><span>過敏原仍需向店家確認</span></div>
+      </div>
+      <div class="hero-poster" aria-label="今日餐盤視覺">
+        <div class="poster-stamp">TODAY'S PLATE</div>
+        <div class="plate">
+          <div class="food grain"><span>全穀</span></div>
+          <div class="food veg"><span>蔬菜</span></div>
+          <div class="food protein"><span>蛋白質</span></div>
+          <div class="food side"><span>配菜</span></div>
+        </div>
+        <div class="poster-copy"><strong>菜比水果多一點</strong><span>飯跟蔬菜一樣多</span><small>依國健署「我的餐盤」概念做介面提示</small></div>
+        <div class="poster-number">06 / 25</div>
+      </div>
+    </section>
+
+    <section class="boundary">
+      <span>地圖提供選擇線索</span><strong>不診斷、不開菜單、不保證療效</strong><span>數值為店家提供或原型估算</span>
+    </section>
+
+    <section class="discover shell" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">DISCOVER NEARBY</p><h2>先選今天在意什麼。</h2></div>
+        <p>健康不是單一分數。你可以用餐盤元素、未精製全穀、少油炸加工、無糖飲品等條件縮小選項，再查看資料來源。</p>
+      </div>
+
+      <div class="goal-row" role="group" aria-label="餐點條件">
+        <button class="goal active" data-filter="all"><span>00</span>全部</button>
+        <button class="goal" data-filter="plate"><span>01</span>符合我的餐盤</button>
+        <button class="goal" data-filter="whole"><span>02</span>未精製全穀</button>
+        <button class="goal" data-filter="lessfried"><span>03</span>少油炸加工</button>
+        <button class="goal" data-filter="nosugar"><span>04</span>無糖飲品</button>
+        <button class="goal" data-filter="vegetarian"><span>05</span>蔬食友善</button>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-toolbar"><span id="resultLabel">台北車站 · 6 個餐點</span><div><button class="map-mode active" data-mode="map">地圖</button><button class="map-mode" data-mode="list">清單</button></div></div>
+          <div class="city-map" id="cityMap">
+            <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span><span class="road r4"></span>
+            <span class="block b1"></span><span class="block b2"></span><span class="block b3"></span><span class="block b4"></span><span class="block b5"></span>
+            <button class="pin selected" data-meal="green-bowl" style="--x:28%;--y:38%"><b>01</b><span>$165</span></button>
+            <button class="pin" data-meal="warm-rice" style="--x:67%;--y:30%"><b>02</b><span>$145</span></button>
+            <button class="pin" data-meal="tofu-lab" style="--x:53%;--y:65%"><b>03</b><span>$180</span></button>
+            <button class="pin" data-meal="daily-soup" style="--x:78%;--y:72%"><b>04</b><span>$130</span></button>
+            <button class="pin" data-meal="grain-house" style="--x:16%;--y:69%"><b>05</b><span>$155</span></button>
+            <button class="pin" data-meal="color-box" style="--x:43%;--y:19%"><b>06</b><span>$190</span></button>
+            <div class="you-are-here"><i></i><span>你在這裡</span></div>
+          </div>
+          <div class="map-caption"><span>步行 15 分鐘</span><small>位置與路徑為概念示意，不提供導航。</small></div>
+        </div>
+
+        <div class="meal-results" id="mealResults"></div>
+      </div>
+    </section>
+
+    <section class="compare-section" id="compare">
+      <div class="shell">
+        <div class="section-heading light">
+          <div><p class="eyebrow">COMPARE WITH CONTEXT</p><h2>看差異，不看神秘總分。</h2></div>
+          <p>熱量與營養數字會因份量和製作方式改變。比較表同時顯示價格、距離、餐盤元素、資料來源與更新日期。</p>
+        </div>
+        <div class="compare-empty" id="compareEmpty">
+          <span>＋</span><h3>從餐點卡加入 2 份餐點</h3><p>比較後仍由你決定今天想吃什麼。</p>
+        </div>
+        <div class="compare-grid" id="compareGrid" hidden></div>
+      </div>
+    </section>
+
+    <section class="order-section shell">
+      <div class="order-story">
+        <p class="eyebrow dark">ONE LUNCH, CLEAR CHOICES</p>
+        <h2>訂餐前，先把客製與資料不確定性說清楚。</h2>
+        <p>少飯、醬料分開或過敏原備註，必須由店家確認。原型不因個人疾病或用藥提供飲食處方。</p>
+      </div>
+      <div class="selected-meal">
+        <div class="food-illustration bowl-green"><i></i><i></i><i></i><i></i></div>
+        <div><span>目前選擇</span><h3 id="selectedMealName">青田全穀雞肉碗</h3><p id="selectedMealMeta">步行 6 分鐘 · $165 · 店家資料更新 06/21</p></div>
+      </div>
+      <div class="customize-card">
+        <label>主食份量<select id="riceOption"><option>正常份量</option><option>少飯</option><option>飯換雙倍蔬菜</option></select></label>
+        <label>醬料<select id="sauceOption"><option>正常</option><option>醬料分開</option><option>不加醬</option></select></label>
+        <label>給店家的備註<textarea id="orderNote" rows="2" placeholder="過敏原或其他需求仍需店家確認"></textarea></label>
+        <button id="addToCart" type="button">加入今日餐袋 · $165 <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="track-section" id="track">
+      <div class="shell track-grid">
+        <div class="track-copy">
+          <p class="eyebrow">AFTER THE MEAL</p>
+          <h2>記錄「吃完如何」，讓推薦更貼近你的生活。</h2>
+          <p>回饋只用於調整口味、份量與可行性，不推論疾病，也不把單次選擇變成健康評分。</p>
+          <div class="week-dots"><span class="done">一</span><span class="done">二</span><span>三</span><span class="done">四</span><span class="today">五</span><span>六</span><span>日</span></div>
+        </div>
+        <div class="feedback-card">
+          <span>今天午餐回饋</span>
+          <h3>這份餐點適合再推薦嗎？</h3>
+          <div class="feedback-options" role="group" aria-label="餐後回饋">
+            <button data-feedback="剛剛好">剛剛好</button>
+            <button data-feedback="份量太少">份量太少</button>
+            <button data-feedback="口味太重">口味太重</button>
+          </div>
+          <label>補充一句<input id="feedbackNote" placeholder="例如：下午不容易餓"></label>
+          <button id="saveFeedback" disabled>儲存回饋</button>
+          <p id="feedbackState">尚未選擇</p>
+        </div>
+        <div class="merchant-card">
+          <p class="mono">MERCHANT DATA LOOP</p><h3>店家也看得到哪些資訊需要補齊。</h3>
+          <ul><li><span>餐點資料完整率</span><strong>82%</strong></li><li><span>7 日回饋回收</span><strong>31 份</strong></li><li><span>最常見客製</span><strong>醬料分開</strong></li><li><span>待店家更新</span><strong>2 項</strong></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="business">
+      <div class="shell business-grid">
+        <div><p class="eyebrow dark">MARKET & BUSINESS</p><h2>消費者免費找餐，店家為被看懂與持續經營付費。</h2></div>
+        <div class="business-cards">
+          <article><span>01</span><h3>店家資料工具</h3><p>餐點資訊、健康元素、更新提醒與回饋摘要。</p><strong>月費訂閱</strong></article>
+          <article><span>02</span><h3>訂餐轉換</h3><p>從地圖、比較到預訂，按完成訂單收取服務費。</p><strong>交易抽成</strong></article>
+          <article><span>03</span><h3>企業午餐方案</h3><p>團隊餐袋、預算、偏好彙整與匿名使用報告。</p><strong>B2B 合約</strong></article>
+        </div>
+        <div class="validation">
+          <span>下一步驗證</span><p><strong>搜尋到下單</strong>是否高於一般地圖？</p><p><strong>店家更新率</strong>能否維持資料可信度？</p><p><strong>四週回訪</strong>是否來自省時而非短期新鮮感？</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>正式作品來源、健康元素依據與原型限制</summary>
+      <div>
+        <p>正式作品為 2024 第八屆 Healthy × Happy 創新創業競賽優勝獎：團隊「飯飯之交」、作品「Eatzy健康餐地圖」。官方得獎頁未公開完整產品內容，因此本頁依名稱與公開健康飲食地圖需求延伸。</p>
+        <p>介面健康元素參考國民健康署「我的餐盤」與地方衛生局健康餐飲地圖常見條件，例如全穀雜糧、減少油炸加工、無糖飲品與減少用鹽。所有店家、餐點、營養值、價格、位置與成效均為模擬，不可作為醫療、減重或疾病飲食處方。</p>
+      </div>
+    </details>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <button class="cart-backdrop" id="closeCartBackdrop" aria-label="關閉餐袋"></button>
+    <div class="cart-panel">
+      <div class="cart-head"><div><span>TODAY'S BAG</span><h2>今日餐袋</h2></div><button id="closeCart" aria-label="關閉">×</button></div>
+      <div id="cartItems" class="cart-items"><p class="empty-cart">還沒有餐點。先從地圖選一份午餐。</p></div>
+      <div class="cart-total"><span>餐點小計</span><strong id="cartTotal">$0</strong></div>
+      <button id="placeOrder" disabled>確認預訂</button>
+      <small>預訂送出後仍以店家接單與客製確認為準。</small>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

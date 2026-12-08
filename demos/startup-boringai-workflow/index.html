@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BoringAI 工作流平台原型</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!-- repo-snapshot:start -->
+    <section class="repo-snapshot repo-snapshot--dashboard" aria-label="專案辨識預覽：BoringAI" style="--snap-bg: #151912; --snap-bg-2: #2b321f; --snap-ink: #fbf7e8; --snap-muted: #c9c1a8; --snap-accent: #e2b84d; --snap-accent-2: #65d68b;">
+      <div class="snapshot-copy">
+        <p class="snapshot-kicker">AI workflow ops</p>
+        <div class="snapshot-name">BoringAI</div>
+        <p class="snapshot-tagline">把重複 AI 任務變成可排程、可比較、可交付的工作流，不再像一般專案說明頁。</p>
+        <div class="snapshot-chips" aria-label="核心辨識元素">
+        <span>任務隊列</span>
+        <span>版本比較</span>
+        <span>交付追蹤</span>
+        </div>
+      </div>
+      <div class="snapshot-scene" aria-hidden="true">
+        <div class="snapshot-device">
+          <div class="snapshot-device-head">
+            <span>Workflow board</span>
+            <strong>提案摘要批次生成</strong>
+          </div>
+          <div class="snapshot-visual snapshot-visual--dashboard">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="snapshot-data-row">
+          <span><b>24</b>任務</span>
+          <span><b>6</b>流程</span>
+          <span><b>91</b>品質分</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- repo-snapshot:end -->
+    <div class="demo-boundary" role="note">
+      <strong>Prototype</strong>
+      <span>靜態互動原型；畫面資料、評分、AI、金流、醫療、法律與安全流程皆為示範，不代表原團隊官方產品或實際服務。</span>
+    </div>
+    <main class="ai-app">
+      <section class="hero">
+        <div>
+          <p>BoringAI / U-start 114</p>
+          <h1>把團隊每天重複的 AI 任務，整理成可追蹤、可比較、可交付的工作流。</h1>
+        </div>
+        <div class="signal">
+          <span>本週可交付率</span>
+          <strong id="deliveryRate">0%</strong>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <article><span>任務</span><strong id="taskCount">0</strong></article>
+        <article><span>提示詞版本</span><strong id="promptCount">0</strong></article>
+        <article><span>平均品質</span><strong id="qualityScore">0</strong></article>
+        <article><span>節省時數</span><strong id="savedHours">0</strong></article>
+      </section>
+
+      <section class="layout">
+        <div class="panel tasks">
+          <div class="panel-head">
+            <div>
+              <p>Workflow board</p>
+              <h2>AI 任務看板</h2>
+            </div>
+            <select id="statusFilter">
+              <option value="all">全部狀態</option>
+              <option value="draft">草稿</option>
+              <option value="review">審核</option>
+              <option value="done">可交付</option>
+            </select>
+          </div>
+          <div id="taskBoard" class="task-board"></div>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p>Prompt lab</p>
+                <h2>提示詞版本</h2>
+              </div>
+            </div>
+            <form id="promptForm" class="stack">
+              <label>
+                任務名稱
+                <input name="title" required placeholder="例：客服回覆摘要">
+              </label>
+              <label>
+                提示詞摘要
+                <textarea name="prompt" rows="4" required>請將輸入內容整理成三段式回覆，保留風險與下一步。</textarea>
+              </label>
+              <button type="submit">新增版本</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p>Model compare</p>
+                <h2>模型比較</h2>
+              </div>
+            </div>
+            <div id="modelList" class="model-list"></div>
+            <button id="rerank" class="secondary" type="button">重新評分</button>
+          </section>
+
+          <details class="panel source">
+            <summary>比賽來源</summary>
+            <div class="source-body">
+              <strong>U-start 創新創業計畫 / 114 年度第二階段績優團隊</strong>
+              <p>作品：BoringAI。學校：國立臺灣科技大學。公司：博靈有限公司。</p>
+              <a href="https://ustart.yda.gov.tw/p/405-1000-2178,c147.php?Lang=zh-tw" target="_blank" rel="noreferrer">官方得獎名單</a>
+            </div>
+          </details>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

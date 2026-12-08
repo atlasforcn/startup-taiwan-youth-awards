@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearWay 救護車預警 App Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- repo-snapshot:start -->
+    <section class="repo-snapshot repo-snapshot--radar" aria-label="專案辨識預覽：ClearWay" style="--snap-bg: #170d0d; --snap-bg-2: #321717; --snap-ink: #fff7ef; --snap-muted: #d9c7bf; --snap-accent: #ff3b30; --snap-accent-2: #40d6ff;">
+      <div class="snapshot-copy">
+        <p class="snapshot-kicker">Emergency road alert</p>
+        <div class="snapshot-name">ClearWay</div>
+        <p class="snapshot-tagline">救護車靠近前的道路預警、車流讓道與任務控制，截圖要像真的在跑急救路線。</p>
+        <div class="snapshot-chips" aria-label="核心辨識元素">
+        <span>救護路線</span>
+        <span>駕駛預警</span>
+        <span>黃金時間</span>
+        </div>
+      </div>
+      <div class="snapshot-scene" aria-hidden="true">
+        <div class="snapshot-device">
+          <div class="snapshot-device-head">
+            <span>Ambulance ETA</span>
+            <strong>黃金路廊開啟</strong>
+          </div>
+          <div class="snapshot-visual snapshot-visual--radar">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="snapshot-data-row">
+          <span><b>02:40</b>抵達</span>
+          <span><b>38</b>車輛</span>
+          <span><b>1.2km</b>距離</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- repo-snapshot:end -->
+    <div class="demo-boundary" role="note">
+      <strong>Prototype</strong>
+      <span>靜態互動原型；畫面資料、評分、AI、金流、醫療、法律與安全流程皆為示範，不代表原團隊官方產品或實際服務。</span>
+    </div>
+    <main class="shell">
+      <header class="topbar" aria-label="ClearWay demo header">
+        <section class="identity">
+          <p class="eyebrow">大專校院創新創業實戰模擬學習平臺｜114 年第一梯次成功案例</p>
+          <h1>ClearWay 救護車預警 App</h1>
+          <p class="lede">救護車接近時，向駕駛、路口與場域發送預警，形成可追蹤的緊急通行協調流程。</p>
+        </section>
+        <details class="source-strip source-disclosure" aria-label="官方來源">
+          <summary>
+            <span>公開來源</span>
+            <strong>國立成功大學｜ClearWay</strong>
+          </summary>
+          <div class="source-body">
+            <span>教育部｜國立成功大學｜資通訊領域 ICT</span>
+            <a href="https://ssp.moe.gov.tw/cases/1442" target="_blank" rel="noreferrer">官方案例頁</a>
+            <p class="demo-disclaimer">本頁為依公開得獎資訊自行製作的概念原型，不是原團隊官方 demo 或產品。</p>
+          </div>
+        </details>
+      </header>
+
+      <section class="status-rail" aria-label="任務狀態">
+        <article>
+          <span>任務</span>
+          <strong id="missionState">待派遣</strong>
+        </article>
+        <article>
+          <span>ETA</span>
+          <strong><span id="etaMinutes">8</span> 分</strong>
+        </article>
+        <article>
+          <span>路口清空</span>
+          <strong><span id="clearCount">0</span>/4</strong>
+        </article>
+        <article>
+          <span>駕駛確認</span>
+          <strong><span id="driverCount">0</span>/3</strong>
+        </article>
+      </section>
+
+      <section class="console-grid">
+        <aside class="panel command-panel" aria-label="派遣控制">
+          <div class="panel-heading">
+            <p class="kicker">Dispatch</p>
+            <h2>任務控制</h2>
+          </div>
+
+          <div class="mission-card">
+            <div>
+              <span class="unit-label">救護車</span>
+              <strong>CW-07</strong>
+            </div>
+            <div>
+              <span class="unit-label">患者狀態</span>
+              <strong id="patientState">胸痛高風險</strong>
+            </div>
+            <div>
+              <span class="unit-label">目的地</span>
+              <strong>成大急診入口</strong>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <button class="primary-action" id="dispatchBtn" type="button">啟動模擬派遣</button>
+            <button id="priorityBtn" type="button">提升優先權</button>
+            <button id="broadcastBtn" type="button">發送全域預警</button>
+            <button id="resetBtn" type="button">重置 demo</button>
+          </div>
+
+          <label class="priority-meter" for="priorityRange">
+            <span>通行優先權</span>
+            <input id="priorityRange" type="range" min="1" max="5" value="3" />
+            <output id="priorityOutput">Level 3</output>
+          </label>
+
+          <div class="handoff-card">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <div>
+              <p>醫院交接</p>
+              <strong id="handoffState">待通知</strong>
+            </div>
+            <button id="handoffBtn" type="button">通知醫院</button>
+          </div>
+        </aside>
+
+        <section class="panel map-panel" aria-label="路線與路口預警">
+          <div class="panel-heading map-heading">
+            <div>
+              <p class="kicker">Corridor</p>
+              <h2>救護路廊監控</h2>
+            </div>
+            <span id="corridorState" class="state-chip">路線尚未啟動</span>
+          </div>
+
+          <div class="city-map" aria-label="ClearWay 路線示意圖">
+            <div class="street horizontal h1"></div>
+            <div class="street horizontal h2"></div>
+            <div class="street horizontal h3"></div>
+            <div class="street vertical v1"></div>
+            <div class="street vertical v2"></div>
+            <div class="street vertical v3"></div>
+            <div class="route-line"></div>
+            <div class="ambulance" id="ambulance" aria-label="救護車位置">＋</div>
+
+            <button class="intersection" data-id="0" style="--x: 22%; --y: 65%" type="button">
+              <span>東門</span>
+            </button>
+            <button class="intersection" data-id="1" style="--x: 43%; --y: 50%" type="button">
+              <span>勝利</span>
+            </button>
+            <button class="intersection" data-id="2" style="--x: 63%; --y: 36%" type="button">
+              <span>小東</span>
+            </button>
+            <button class="intersection" data-id="3" style="--x: 82%; --y: 24%" type="button">
+              <span>急診</span>
+            </button>
+          </div>
+
+          <div class="intersection-list" id="intersectionList" aria-label="路口清單"></div>
+        </section>
+
+        <aside class="panel notification-panel" aria-label="駕駛通知與事件紀錄">
+          <div class="panel-heading">
+            <p class="kicker">Alert</p>
+            <h2>駕駛通知</h2>
+          </div>
+
+          <div class="driver-list" id="driverList"></div>
+
+          <div class="timeline-header">
+            <div>
+              <p class="kicker">Trace</p>
+              <h2>事件紀錄</h2>
+            </div>
+            <button id="clearLogBtn" type="button">清空紀錄</button>
+          </div>
+          <ol class="event-log" id="eventLog" aria-live="polite"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -2,7 +2,6 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const siteRoot = resolve(import.meta.dirname, "..");
-const workspaceRoot = resolve(siteRoot, "..");
 const dataPath = resolve(siteRoot, "data/projects.json");
 const outputPath = resolve(siteRoot, "data/demo-audit.json");
 
@@ -11,6 +10,7 @@ const projects = source.projects.filter((project) =>
   project.prototypeRepo
   && project.competitionId !== "user-concepts"
   && project.hidden !== true
+  && project.visibility !== "hidden"
 );
 
 const dimensions = [
@@ -188,7 +188,7 @@ async function audit(project) {
 
   return {
     id: project.id,
-    repo: project.prototypeRepo.replace("../", ""),
+    repo: project.prototypeRepo.split("/").pop(),
     project: project.team,
     competition: project.competitionName,
     highRisk: isHighRisk,
